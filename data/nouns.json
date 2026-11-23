@@ -1,0 +1,120 @@
+[
+  {
+    "id": "noun-001",
+    "word": "Apfel",
+    "article": "der",
+    "plural": "Äpfel",
+    "meaning": "蘋果",
+    "topics": [
+      "食物"
+    ],
+    "example": "Der Apfel ist rot.",
+    "exampleMeaning": "這顆蘋果是紅色的。",
+    "pluralEnding": "¨"
+  },
+  {
+    "id": "noun-002",
+    "word": "Lehrer",
+    "article": "der",
+    "plural": "Lehrer",
+    "meaning": "男老師；教師",
+    "topics": [
+      "人物",
+      "學校"
+    ],
+    "example": "Der Lehrer kommt heute.",
+    "exampleMeaning": "老師今天會來。",
+    "pluralEnding": "-"
+  },
+  {
+    "id": "noun-003",
+    "word": "Tisch",
+    "article": "der",
+    "plural": "Tische",
+    "meaning": "桌子",
+    "topics": [
+      "學校"
+    ],
+    "example": "Der Tisch ist groß.",
+    "exampleMeaning": "這張桌子很大。",
+    "pluralEnding": "-e"
+  },
+  {
+    "id": "noun-004",
+    "word": "Banane",
+    "article": "die",
+    "plural": "Bananen",
+    "meaning": "香蕉",
+    "topics": [
+      "食物"
+    ],
+    "example": "Die Banane ist gelb.",
+    "exampleMeaning": "香蕉是黃色的。",
+    "pluralEnding": "-n"
+  },
+  {
+    "id": "noun-005",
+    "word": "Frau",
+    "article": "die",
+    "plural": "Frauen",
+    "meaning": "女人；女士",
+    "topics": [
+      "人物"
+    ],
+    "example": "Die Frau liest ein Buch.",
+    "exampleMeaning": "這位女士正在讀一本書。",
+    "pluralEnding": "-en"
+  },
+  {
+    "id": "noun-006",
+    "word": "Schule",
+    "article": "die",
+    "plural": "Schulen",
+    "meaning": "學校",
+    "topics": [
+      "學校"
+    ],
+    "example": "Die Schule beginnt um acht Uhr.",
+    "exampleMeaning": "學校八點開始上課。",
+    "pluralEnding": "-n"
+  },
+  {
+    "id": "noun-007",
+    "word": "Brot",
+    "article": "das",
+    "plural": "Brote",
+    "meaning": "麵包",
+    "topics": [
+      "食物"
+    ],
+    "example": "Das Brot ist frisch.",
+    "exampleMeaning": "這個麵包很新鮮。",
+    "pluralEnding": "-e"
+  },
+  {
+    "id": "noun-008",
+    "word": "Kind",
+    "article": "das",
+    "plural": "Kinder",
+    "meaning": "孩子；小孩",
+    "topics": [
+      "人物"
+    ],
+    "example": "Das Kind spielt im Park.",
+    "exampleMeaning": "這個孩子在公園玩。",
+    "pluralEnding": "-er"
+  },
+  {
+    "id": "noun-009",
+    "word": "Buch",
+    "article": "das",
+    "plural": "Bücher",
+    "meaning": "書",
+    "topics": [
+      "學校"
+    ],
+    "example": "Das Buch ist interessant.",
+    "exampleMeaning": "這本書很有趣。",
+    "pluralEnding": "¨er"
+  }
+]

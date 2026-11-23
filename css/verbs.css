@@ -1,0 +1,55 @@
+.verb-layout { margin-top: 24px; }
+
+.verb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.verb-card { min-width: 0; padding: 16px; border: 1px solid #e8ece8; border-radius: 10px; background: #fff; }
+
+.verb-card:hover { border-color: #c6d4ca; }
+
+.verb-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.verb-meta span { padding: 4px 7px; border-radius: 5px; background: #f2f6f2; color: #728278; font-size: 9px; }
+
+.verb-word { margin: 12px 0 2px; color: #25382e; font-size: 23px; font-weight: 600; }
+
+.verb-meaning { margin: 0 0 12px; color: #7f8982; font-size: 10px; }
+
+.conjugation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #eff1ef; border-left: 1px solid #eff1ef; }
+
+.conjugation-cell { min-width: 0; padding: 8px; display: grid; gap: 4px; border-right: 1px solid #eff1ef; border-bottom: 1px solid #eff1ef; }
+
+.person-label { color: #98a19b; font-size: 9px; }
+
+.conjugation-cell strong { color: #43564a; font-size: 12px; font-weight: 600; }
+
+.special-highlight { color: #c66b45; font-weight: 800; }
+
+.special-note { min-height: 30px; margin: 9px 0 0; color: #78877d; font-size: 9px; }
+
+.verb-example { padding-top: 9px; border-top: 1px solid #eff1ef; }
+
+.verb-example p { margin: 0 0 4px; color: #49574e; font-size: 10px; }
+
+.verb-example span { color: #939c96; font-size: 9px; }
+
+.verb-clear { margin-top: 5px; }
+
+@media (max-width: 680px) {
+  .verb-grid { gap: 8px; }
+}
+
+@media (max-width: 680px) {
+  .verb-card { padding: 12px 11px; }
+}
+
+@media (max-width: 680px) {
+  .verb-word { font-size: 21px; }
+}
+
+@media (max-width: 680px) {
+  .conjugation-cell { padding: 6px; }
+}
+
+@media (max-width: 380px) {
+  .verb-grid { grid-template-columns: 1fr; }
+}

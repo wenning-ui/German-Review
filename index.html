@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="德文選修課複習系統，整理名詞性別、主題與複數變化。">
+  <title>Deutsch Lernen｜德文選修課複習系統</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nouns.css">
+  <link rel="stylesheet" href="css/verbs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Deutsch Lernen 首頁">
+        <span class="brand-mark" aria-hidden="true">DL</span>
+        <span class="brand-copy">
+          <span class="brand-name">Deutsch Lernen</span>
+          <span class="brand-caption">德文選修課複習系統</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主導覽列">
+        <a href="#home" class="nav-link">首頁</a>
+        <a href="#nomen" class="nav-link is-current" aria-current="page">名詞 <span lang="de">Nomen</span></a>
+        <a href="#verben" class="nav-link">動詞 <span lang="de">Verben</span></a>
+        <a href="#grammar" class="nav-link nav-link-future">其他文法單元 <span class="soon-label">即將加入</span></a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="開啟導覽選單">☰</button>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+
+    <section id="nomen" class="study-layout" aria-label="德文名詞索引與單字">
+      <aside class="filter-panel" aria-label="名詞分類索引">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">FIND YOUR WORDS</p>
+            <h2>名詞索引</h2>
+          </div>
+          <span class="filter-icon" aria-hidden="true">⌕</span>
+        </div>
+
+        <section class="filter-group" aria-labelledby="gender-heading">
+          <div class="filter-title-row"><span class="filter-hint">GENUS</span></div>
+          <div class="gender-list">
+            <button type="button" class="gender-option gender-der" data-filter="article" data-value="der" aria-pressed="false"><span class="gender-symbol">der</span><span>陽性</span><span class="option-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="gender-option gender-die" data-filter="article" data-value="die" aria-pressed="false"><span class="gender-symbol">die</span><span>陰性</span><span class="option-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="gender-option gender-das" data-filter="article" data-value="das" aria-pressed="false"><span class="gender-symbol">das</span><span>中性</span><span class="option-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="filter-group" aria-labelledby="topic-heading">
+          <div class="filter-title-row"><span class="filter-hint">THEMEN</span></div>
+          <div class="chip-list">
+            <button type="button" class="filter-chip" data-filter="topic" data-value="食物" aria-pressed="false"><span aria-hidden="true">◌</span> 食物</button>
+            <button type="button" class="filter-chip" data-filter="topic" data-value="人物" aria-pressed="false"><span aria-hidden="true">♙</span> 人物</button>
+            <button type="button" class="filter-chip" data-filter="topic" data-value="學校" aria-pressed="false"><span aria-hidden="true">▤</span> 學校</button>
+          </div>
+        </section>
+
+        <section class="filter-group plural-group" aria-labelledby="plural-heading">
+          <div class="filter-title-row"><span class="filter-hint">PLURAL</span></div>
+          <div class="plural-list">
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="-e" aria-pressed="false">-e</button>
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="-n" aria-pressed="false">-n</button>
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="-en" aria-pressed="false">-en</button>
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="-er" aria-pressed="false">-er</button>
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="-s" aria-pressed="false">-s</button>
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="¨" aria-pressed="false">¨</button>
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="¨e" aria-pressed="false">¨e</button>
+            <button type="button" class="plural-chip" data-filter="pluralEnding" data-value="¨er" aria-pressed="false">¨er</button>
+            <button type="button" class="plural-chip plural-chip-unchanged" data-filter="pluralEnding" data-value="-" aria-pressed="false"><span>不變</span><span>(-)</span></button>
+          </div>
+        </section>
+        <button type="button" class="clear-filters">清除全部篩選</button>
+        <p class="panel-footnote"><span class="footnote-mark" aria-hidden="true">i</span> 選擇分類，開始整理你的單字。</p>
+      </aside>
+
+      <section class="word-area" aria-labelledby="words-heading">
+        <div class="words-heading-row">
+          <div>
+            <p class="section-kicker">NOMEN · WORTSCHATZ</p>
+            <h2 id="words-heading">名詞單字庫</h2>
+            <p class="words-subtitle">每個名詞都從冠詞開始記憶。</p>
+          </div>
+          <span class="word-count"><strong>00</strong><span>個單字</span></span>
+        </div>
+
+        <div class="search-form" role="search" aria-label="搜尋名詞">
+          <label class="search-label" for="word-search">搜尋德文或中文關鍵字</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="word-search" name="q" type="search" placeholder="試試 Apfel、蘋果或學校⋯⋯">
+          <button type="button" class="search-button">搜尋</button>
+        </div>
+
+        <div class="results-toolbar">
+          <p>目前單字 <span class="result-range">00 — 00</span></p>
+          <button type="button" class="sort-button">排序：字母順序 <span aria-hidden="true">⌄</span></button>
+        </div>
+
+        <div class="noun-grid" aria-label="名詞顯示區域"></div>
+        <p class="static-note">單字資料由名詞資料庫載入；搜尋、分類與排序功能尚未啟用。</p>
+      </section>
+    </section>
+
+    <section id="verben" class="study-layout verb-layout" aria-label="德文動詞複習" hidden>
+      <aside class="filter-panel" aria-label="動詞篩選">
+        <div class="panel-heading"><div><p class="section-kicker">VERBEN FILTER</p><h2>動詞篩選</h2></div><span class="filter-icon" aria-hidden="true">⌕</span></div>
+        <div class="verb-filter-groups"></div>
+        <button type="button" class="verb-clear clear-filters">清除全部篩選</button>
+        <p class="panel-footnote"><span class="footnote-mark" aria-hidden="true">i</span>可同時選擇多種條件。</p>
+      </aside>
+      <section class="word-area" aria-labelledby="verbs-heading">
+        <div class="words-heading-row"><div><p class="section-kicker">VERBEN · WORTSCHATZ</p><h2 id="verbs-heading">動詞複習庫</h2><p class="words-subtitle">從原形、現在式與常見搭配開始記憶。</p></div><span class="word-count"><strong class="verb-count">00</strong><span>個動詞</span></span></div>
+        <div class="verb-grid" aria-label="動詞顯示區域"></div>
+      </section>
+    </section>
+
+    <section id="grammar" class="future-section" aria-label="未來文法單元">
+      <span class="future-icon" aria-hidden="true">＋</span>
+      <div><p class="section-kicker">MORE TO COME</p><h2>更多文法單元，之後見。</h2></div>
+      <span class="future-label">COMING SOON</span>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Deutsch Lernen</span><span>學習德文，從每個詞開始。</span></footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+
+:root { color-scheme: light;
+  --ink: #202b27;
+  --muted: #78827c;
+  --line: #e4e9e4;
+  --paper: #f6f7f5;
+  --white: #fff;
+  --green: #315c4b;
+  --green-dark: #244638;
+  --green-pale: #eaf1ec;
+  --orange: #dc865c;
+  --font: 'DM Sans', 'Noto Sans TC', sans-serif; }
+
+button, input { font: inherit; }
+
+.soon-label { padding: 4px 7px; border-radius: 20px; background: #f2f3f1; color: #858d87; font-size: 9px; }
+
+.eyebrow, .section-kicker { margin: 0 0 12px; color: #7b8980; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+
+.eyebrow { display: flex; align-items: center; gap: 8px; }
+
+.eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+h1, h2, h3, p { margin-top: 0; }
+
+.note-kicker { color: #97a198; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+
+.note-word { margin: 10px 0 3px; color: var(--green); font-family: Georgia, serif; font-size: 23px; font-style: italic; }
+
+.note-translation { color: #77837b; font-size: 10px; }
+
+.note-decoration { position: absolute; right: 16px; bottom: 14px; color: #c6d3c9; font-size: 11px; letter-spacing: .12em; }
+
+.filter-panel, .word-area { border: 1px solid var(--line); border-radius: 15px; background: var(--white); }
+
+.filter-panel { padding: 23px 21px 17px; }
+
+.panel-heading, .filter-title-row, .words-heading-row, .noun-card-top, .results-toolbar { display: flex; align-items: center; justify-content: space-between; }
+
+.panel-heading { margin-bottom: 19px; }
+
+.panel-heading .section-kicker, .words-heading-row .section-kicker { margin-bottom: 5px; }
+
+.panel-heading h2, .words-heading-row h2 { margin: 0; font-size: 18px; letter-spacing: -.03em; }
+
+.filter-icon { color: #94a29a; font-size: 25px; line-height: 1; }
+
+.filter-group { padding: 16px 0; border-top: 1px solid #edf0ed; }
+
+.filter-title-row { margin-bottom: 12px; }
+
+.filter-title-row h3 { margin: 0; font-size: 12px; font-weight: 700; }
+
+.filter-hint { color: #a2aaa4; font-size: 8px; font-weight: 600; letter-spacing: .13em; }
+
+.option-arrow { opacity: 0; transition: opacity .15s ease; }
+
+.gender-option:hover .option-arrow, .gender-option:focus-visible .option-arrow { opacity: .8; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.filter-chip, .plural-chip { min-height: 29px; padding: 0 10px; border: 1px solid #e7ebe7; border-radius: 7px; background: white; color: #68746c; cursor: pointer; font-size: 10px; }
+
+.filter-chip span { margin-right: 4px; color: #95a69a; }
+
+.filter-chip:hover, .plural-chip:hover { border-color: #a9c0af; background: #f7faf7; }
+
+.panel-footnote { margin: 1px 0 0; padding-top: 13px; display: flex; align-items: center; gap: 7px; border-top: 1px solid #edf0ed; color: #98a19a; font-size: 9px; }
+
+.footnote-mark { width: 14px; height: 14px; display: inline-grid; place-items: center; border: 1px solid #bdc8c0; border-radius: 50%; font-family: Georgia, serif; font-size: 9px; }
+
+.word-area { padding: 25px 26px 20px; }
+
+.words-heading-row { align-items: flex-end; margin-bottom: 20px; }
+
+.words-heading-row h2 { font-size: 21px; }
+
+.words-subtitle { margin: 6px 0 0; color: #89928c; font-size: 11px; }
+
+.word-count { display: flex; align-items: baseline; gap: 6px; color: #98a19b; font-size: 10px; }
+
+.word-count strong { color: var(--green); font-size: 19px; letter-spacing: -.05em; }
+
+.results-toolbar { margin: 17px 1px 12px; color: #8a948d; font-size: 10px; }
+
+.results-toolbar p { margin: 0; }
+
+.placeholder-line { height: 7px; width: 65%; margin: 0 0 12px; border-radius: 5px; background: #f0f3f0; }
+
+.placeholder-line.short { width: 29%; height: 16px; margin-bottom: 17px; }
+
+.placeholder-line.title { width: 48%; height: 17px; margin-bottom: 8px; }
+
+.placeholder-rule { height: 1px; width: 100%; margin: 18px 0 11px; background: #eef1ee; }
+
+@media (max-width: 900px) {
+  .filter-panel { padding: 20px 16px 15px; }
+}
+
+@media (max-width: 900px) {
+  .word-area { padding: 22px 19px 18px; }
+}
+
+@media (max-width: 680px) {
+  .filter-panel { padding: 18px 17px 14px; }
+}
+
+@media (max-width: 680px) {
+  .panel-heading { margin-bottom: 12px; }
+}
+
+@media (max-width: 680px) {
+  .filter-group { padding: 13px 0; }
+}
+
+@media (max-width: 680px) {
+  .option-arrow { display: none; }
+}
+
+@media (max-width: 680px) {
+  .word-area { padding: 20px 15px 16px; }
+}
+
+@media (max-width: 680px) {
+  .words-heading-row { margin-bottom: 15px; }
+}
+
+@media (max-width: 680px) {
+  .words-heading-row h2 { font-size: 19px; }
+}
+
+.empty-message { grid-column: 1 / -1;
+  margin: 0;
+  padding: 34px 16px;
+  border: 1px dashed #d8e2da;
+  border-radius: 10px;
+  color: #78877d;
+  text-align: center;
+  font-size: 13px; }
+
+/* 主題與複數詞尾的選中狀態，沿用名詞性別的綠色樣式。 */
+.filter-chip.is-active,
+.plural-chip.is-active { border-color: #7da58a;
+  background: #e5efe8;
+  box-shadow: 0 0 0 2px rgba(49, 92, 75, .08);
+  color: var(--green-dark);
+  font-weight: 700; }
+
+.clear-filters { width: 100%;
+  min-height: 34px;
+  margin: 0 0 13px;
+  border: 1px solid #cbd9ce;
+  border-radius: 7px;
+  background: #f5f8f5;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600; }
+
+.clear-filters:hover { border-color: #91ad99;
+  background: #eaf1ec; }
+
+/* 動詞卡片沿用網站色彩，六種人稱維持一致網格。 */
+.verb-layout[hidden], #nomen[hidden] { display: none; }

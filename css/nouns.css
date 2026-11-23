@@ -1,0 +1,147 @@
+.gender-list { display: grid; gap: 7px; }
+
+.gender-option { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 8px; min-height: 39px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; background: #fafbfa; text-align: left; cursor: pointer; font-size: 11px; }
+
+.gender-symbol { font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+
+.gender-der { color: #4774a3; background: #f0f5fa; }
+
+.gender-die { color: #bb6d54; background: #fbf2ef; }
+
+.gender-das { color: #668363; background: #f1f6ef; }
+
+.plural-group { padding-bottom: 15px; }
+
+.plural-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.plural-chip { min-width: 40px; min-height: 27px; padding: 0 8px; font-family: 'DM Sans', sans-serif; font-size: 10px; }
+
+.plural-chip-unchanged { display: inline-flex; gap: 5px; align-items: center; }
+
+.plural-chip-unchanged span:first-child { color: #7e8981; font-family: var(--font); font-size: 9px; }
+
+.search-form { height: 47px; position: relative; display: flex; align-items: center; gap: 8px; padding: 4px 5px 4px 39px; border: 1px solid #e4e9e4; border-radius: 9px; background: #fbfcfb; }
+
+.search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+.search-icon { position: absolute; left: 14px; top: 7px; color: #9ca79f; font-size: 24px; line-height: 1; }
+
+.search-form input { width: 100%; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
+
+.search-form input::placeholder { color: #aab1ac; }
+
+.search-form:focus-within { border-color: #9ab4a1; box-shadow: 0 0 0 3px rgba(49,92,75,.07); }
+
+.search-button { flex: 0 0 auto; min-width: 59px; height: 34px; border: 0; border-radius: 6px; background: var(--green); color: white; cursor: pointer; font-size: 10px; font-weight: 600; }
+
+.search-button:hover { background: var(--green-dark); }
+
+.result-range { margin-left: 5px; color: #59675e; font-variant-numeric: tabular-nums; }
+
+.sort-button { border: 0; background: transparent; color: #78837c; cursor: pointer; font-size: 10px; }
+
+.sort-button span { margin-left: 6px; }
+
+.noun-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.noun-card { min-width: 0; padding: 15px 15px 13px; border: 1px solid #e8ece8; border-radius: 10px; background: #fff; transition: border-color .15s ease; }
+
+.noun-card:hover { border-color: #c6d4ca; }
+
+.noun-card-top { justify-content: flex-start; gap: 9px; }
+
+.article-badge { min-width: 34px; padding: 4px 6px; border-radius: 4px; text-align: center; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+
+.badge-der { background: #eaf1f8; color: #4774a3; }
+
+.badge-die { background: #fbefeb; color: #bb6d54; }
+
+.badge-das { background: #edf3eb; color: #668363; }
+
+.noun-topic { color: #9aa39c; font-size: 9px; }
+
+.noun-word { margin: 12px 0 2px; color: #25382e; font-family: 'DM Sans', var(--font); font-size: 25px; font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+
+.noun-meaning { margin: 0; color: #7f8982; font-size: 10px; }
+
+.noun-details { margin: 13px 0 0; padding: 9px 0; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #eff1ef; border-bottom: 1px solid #eff1ef; color: #9aa39d; font-size: 9px; }
+
+.noun-details strong { color: #52635a; font-size: 11px; font-weight: 600; }
+
+.noun-details em { margin-left: 5px; color: var(--green); font-size: 9px; font-style: normal; }
+
+.noun-example { padding-top: 10px; }
+
+.noun-example p { margin: 0 0 4px; color: #49574e; font-family: 'DM Sans', var(--font); font-size: 10px; }
+
+.noun-example span { color: #939c96; font-size: 9px; }
+
+.noun-card-placeholder { min-height: 196px; padding-top: 23px; }
+
+.static-note { margin: 13px 0 0; color: #a1a9a3; text-align: right; font-size: 9px; }
+
+@media (max-width: 680px) {
+  .gender-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .gender-option { min-height: 55px; grid-template-columns: 1fr; gap: 2px; align-content: center; text-align: center; padding: 5px; font-size: 10px; }
+}
+
+@media (max-width: 680px) {
+  .gender-symbol { font-size: 12px; }
+}
+
+@media (max-width: 680px) {
+  .plural-list { gap: 6px; }
+}
+
+@media (max-width: 680px) {
+  .plural-chip { min-width: 42px; }
+}
+
+@media (max-width: 680px) {
+  .noun-grid { gap: 8px; }
+}
+
+@media (max-width: 680px) {
+  .noun-card { padding: 12px 11px; }
+}
+
+@media (max-width: 680px) {
+  .noun-word { font-size: 21px; }
+}
+
+@media (max-width: 680px) {
+  .noun-example p { font-size: 9px; }
+}
+
+@media (max-width: 680px) {
+  .noun-example span { font-size: 8px; }
+}
+
+@media (max-width: 680px) {
+  .noun-card-placeholder { min-height: 185px; }
+}
+
+@media (max-width: 380px) {
+  .noun-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 380px) {
+  .noun-card-placeholder { display: none; }
+}
+
+@media (max-width: 380px) {
+  .sort-button { font-size: 9px; }
+}
+
+/* 選中的名詞性別篩選：使用主題綠色強調狀態。 */
+.gender-option.is-active { border-color: #7da58a;
+  background: #e5efe8;
+  box-shadow: inset 3px 0 0 var(--green), 0 0 0 2px rgba(49, 92, 75, .08);
+  color: var(--green-dark);
+  font-weight: 700; }
+
+.gender-option.is-active .option-arrow { opacity: 1;
+  color: var(--green); }
