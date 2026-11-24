@@ -1,19 +1,1088 @@
 [
-  {"id":"verb-001","infinitive":"machen","meaning":"做；製作","type":"regelmäßig","conjugation":{"ich":"mache","du":"machst","er/sie/es":"macht","wir":"machen","ihr":"macht","sie/Sie":"machen"},"specialChanges":[],"valency":[{"type":"vt","case":"Akkusativ"}],"examples":[{"sentence":"Ich mache meine Hausaufgaben.","meaning":"我做我的作業。"}],"topic":["日常生活","學校"]},
-  {"id":"verb-002","infinitive":"lernen","meaning":"學習","type":"regelmäßig","conjugation":{"ich":"lerne","du":"lernst","er/sie/es":"lernt","wir":"lernen","ihr":"lernt","sie/Sie":"lernen"},"specialChanges":[],"valency":[{"type":"vt","case":"Akkusativ"}],"examples":[{"sentence":"Wir lernen Deutsch.","meaning":"我們學德文。"}],"topic":["學校"]},
-  {"id":"verb-003","infinitive":"kaufen","meaning":"買","type":"regelmäßig","conjugation":{"ich":"kaufe","du":"kaufst","er/sie/es":"kauft","wir":"kaufen","ihr":"kauft","sie/Sie":"kaufen"},"specialChanges":[],"valency":[{"type":"vt","case":"Akkusativ"}],"examples":[{"sentence":"Sie kauft einen Apfel.","meaning":"她買一顆蘋果。"}],"topic":["日常生活"]},
-  {"id":"verb-004","infinitive":"fahren","meaning":"開車；搭乘；行駛","type":"unregelmäßig","conjugation":{"ich":"fahre","du":"fährst","er/sie/es":"fährt","wir":"fahren","ihr":"fahrt","sie/Sie":"fahren"},"specialChanges":[{"person":"du","highlight":"ä","mode":"substring"},{"person":"er/sie/es","highlight":"ä","mode":"substring","note":"a → ä（du、er/sie/es）"}],"valency":[{"type":"vi"},{"type":"vi","preposition":"mit","case":"Dativ"}],"examples":[{"sentence":"Er fährt mit dem Bus.","meaning":"他搭公車。"}],"topic":["移動"]},
-  {"id":"verb-005","infinitive":"sprechen","meaning":"說話","type":"unregelmäßig","conjugation":{"ich":"spreche","du":"sprichst","er/sie/es":"spricht","wir":"sprechen","ihr":"sprecht","sie/Sie":"sprechen"},"specialChanges":[{"person":"du","highlight":"i","mode":"substring"},{"person":"er/sie/es","highlight":"i","mode":"substring","note":"e → i（du、er/sie/es）"}],"valency":[{"type":"vi"},{"type":"vi","preposition":"mit","case":"Dativ"}],"examples":[{"sentence":"Ich spreche mit dem Lehrer.","meaning":"我和老師說話。"}],"topic":["日常生活"]},
-  {"id":"verb-006","infinitive":"geben","meaning":"給","type":"unregelmäßig","conjugation":{"ich":"gebe","du":"gibst","er/sie/es":"gibt","wir":"geben","ihr":"gebt","sie/Sie":"geben"},"specialChanges":[{"person":"du","highlight":"i","mode":"substring"},{"person":"er/sie/es","highlight":"i","mode":"substring","note":"e → i（du、er/sie/es）"}],"valency":[{"type":"vt","case":"Dativ + Akkusativ"}],"examples":[{"sentence":"Er gibt dem Kind ein Buch.","meaning":"他給孩子一本書。"}],"topic":["日常生活"]},
-  {"id":"verb-007","infinitive":"nehmen","meaning":"拿；取","type":"unregelmäßig","conjugation":{"ich":"nehme","du":"nimmst","er/sie/es":"nimmt","wir":"nehmen","ihr":"nehmt","sie/Sie":"nehmen"},"specialChanges":[{"person":"du","highlight":"i","mode":"substring"},{"person":"er/sie/es","highlight":"i","mode":"substring","note":"e → i（du、er/sie/es）"}],"valency":[{"type":"vt","case":"Akkusativ"}],"examples":[{"sentence":"Sie nimmt den Zug.","meaning":"她搭火車。"}],"topic":["移動","日常生活"]},
-  {"id":"verb-008","infinitive":"laufen","meaning":"跑；步行","type":"unregelmäßig","conjugation":{"ich":"laufe","du":"läufst","er/sie/es":"läuft","wir":"laufen","ihr":"lauft","sie/Sie":"laufen"},"specialChanges":[{"person":"du","highlight":"äu","mode":"substring"},{"person":"er/sie/es","highlight":"äu","mode":"substring","note":"au → äu（du、er/sie/es）"}],"valency":[{"type":"vi"}],"examples":[{"sentence":"Das Kind läuft schnell.","meaning":"孩子跑得很快。"}],"topic":["移動"]},
-  {"id":"verb-009","infinitive":"sein","meaning":"是；存在","type":"unregelmäßig","conjugation":{"ich":"bin","du":"bist","er/sie/es":"ist","wir":"sind","ihr":"seid","sie/Sie":"sind"},"specialChanges":[{"person":"ich","highlight":"bin","mode":"whole"},{"person":"du","highlight":"bist","mode":"whole"},{"person":"er/sie/es","highlight":"ist","mode":"whole","note":"完全不規則變位"}],"valency":[{"type":"vi"}],"examples":[{"sentence":"Ich bin Student.","meaning":"我是學生。"}],"topic":["日常生活","學校"]},
-  {"id":"verb-010","infinitive":"haben","meaning":"有","type":"unregelmäßig","conjugation":{"ich":"habe","du":"hast","er/sie/es":"hat","wir":"haben","ihr":"habt","sie/Sie":"haben"},"specialChanges":[{"person":"du","highlight":"hast","mode":"whole"},{"person":"er/sie/es","highlight":"hat","mode":"whole","note":"du、er/sie/es 省略詞幹中的 b"}],"valency":[{"type":"vt","case":"Akkusativ"}],"examples":[{"sentence":"Wir haben einen Hund.","meaning":"我們有一隻狗。"}],"topic":["日常生活"]},
-  {"id":"verb-011","infinitive":"werden","meaning":"成為；將會","type":"unregelmäßig","conjugation":{"ich":"werde","du":"wirst","er/sie/es":"wird","wir":"werden","ihr":"werdet","sie/Sie":"werden"},"specialChanges":[{"person":"du","highlight":"i","mode":"substring"},{"person":"er/sie/es","highlight":"i","mode":"substring","note":"e → i（du、er/sie/es）"}],"valency":[{"type":"vi"}],"examples":[{"sentence":"Es wird kalt.","meaning":"天氣變冷了。"}],"topic":["日常生活"]},
-  {"id":"verb-012","infinitive":"wissen","meaning":"知道","type":"unregelmäßig","conjugation":{"ich":"weiß","du":"weißt","er/sie/es":"weiß","wir":"wissen","ihr":"wisst","sie/Sie":"wissen"},"specialChanges":[{"person":"ich","highlight":"weiß","mode":"whole"},{"person":"du","highlight":"weißt","mode":"whole"},{"person":"er/sie/es","highlight":"weiß","mode":"whole","note":"特殊變位：ich weiß、du weißt、er/sie/es weiß"}],"valency":[{"type":"vt","case":"Akkusativ"}],"examples":[{"sentence":"Ich weiß die Antwort.","meaning":"我知道答案。"}],"topic":["學校"]},
-  {"id":"verb-013","infinitive":"arbeiten","meaning":"工作","type":"regelmäßig","conjugation":{"ich":"arbeite","du":"arbeitest","er/sie/es":"arbeitet","wir":"arbeiten","ihr":"arbeitet","sie/Sie":"arbeiten"},"specialChanges":[],"valency":[{"type":"vi"}],"examples":[{"sentence":"Er arbeitet heute.","meaning":"他今天工作。"}],"topic":["日常生活"]},
-  {"id":"verb-014","infinitive":"heißen","meaning":"名叫；稱為","type":"regelmäßig","conjugation":{"ich":"heiße","du":"heißt","er/sie/es":"heißt","wir":"heißen","ihr":"heißt","sie/Sie":"heißen"},"specialChanges":[],"valency":[{"type":"vi"}],"examples":[{"sentence":"Ich heiße Anna.","meaning":"我叫 Anna。"}],"topic":["人物"]},
-  {"id":"verb-015","infinitive":"essen","meaning":"吃","type":"unregelmäßig","conjugation":{"ich":"esse","du":"isst","er/sie/es":"isst","wir":"essen","ihr":"esst","sie/Sie":"essen"},"specialChanges":[{"person":"du","highlight":"i","mode":"substring"},{"person":"er/sie/es","highlight":"i","mode":"substring","note":"e → i（du、er/sie/es）"}],"valency":[{"type":"vt","case":"Akkusativ"}],"examples":[{"sentence":"Sie isst einen Apfel.","meaning":"她吃一顆蘋果。"}],"topic":["食物","日常生活"]},
-  {"id":"verb-016","infinitive":"helfen","meaning":"幫助","type":"unregelmäßig","conjugation":{"ich":"helfe","du":"hilfst","er/sie/es":"hilft","wir":"helfen","ihr":"helft","sie/Sie":"helfen"},"specialChanges":[{"person":"du","highlight":"i","mode":"substring"},{"person":"er/sie/es","highlight":"i","mode":"substring","note":"e → i（du、er/sie/es）"}],"valency":[{"type":"vi","case":"Dativ"}],"examples":[{"sentence":"Ich helfe dem Kind.","meaning":"我幫助那個孩子。"}],"topic":["日常生活"]},
-  {"id":"verb-017","infinitive":"warten","meaning":"等待","type":"regelmäßig","conjugation":{"ich":"warte","du":"wartest","er/sie/es":"wartet","wir":"warten","ihr":"wartet","sie/Sie":"warten"},"specialChanges":[],"valency":[{"type":"vi","preposition":"auf","case":"Akkusativ"}],"examples":[{"sentence":"Wir warten auf den Bus.","meaning":"我們在等公車。"}],"topic":["日常生活","移動"]}
+  {
+    "id": "verb-001",
+    "infinitive": "machen",
+    "meaning": "做；製作",
+    "type": "regelmäßig",
+    "conjugation": {
+      "ich": "mache",
+      "du": "machst",
+      "er/sie/es": "macht",
+      "wir": "machen",
+      "ihr": "macht",
+      "sie/Sie": "machen"
+    },
+    "specialChanges": [],
+    "valency": [
+      {
+        "id": "machen-akk",
+        "usage": "etwas machen",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "做某件事或製作某物。"
+      },
+      {
+        "id": "machen-dat-akk",
+        "usage": "jemandem etwas machen",
+        "type": "vt",
+        "case": "Dativ + Akkusativ",
+        "meaning": "替某人做或準備某物。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Ich mache meine Hausaufgaben.",
+        "meaning": "我做我的作業。",
+        "translation": "我做我的作業。",
+        "context": "常見用法",
+        "valencyId": "machen-akk"
+      },
+      {
+        "sentence": "Meine Schwester macht mir einen Tee.",
+        "translation": "我姊姊替我泡一杯茶。",
+        "context": "替別人準備物品",
+        "grammarNote": "mir 是 Dativ；einen Tee 是 Akkusativ。",
+        "valencyId": "machen-dat-akk"
+      }
+    ],
+    "topic": [
+      "日常生活",
+      "學校"
+    ],
+    "meanings": [
+      "做",
+      "製作",
+      "安排"
+    ]
+  },
+  {
+    "id": "verb-002",
+    "infinitive": "lernen",
+    "meaning": "學習",
+    "type": "regelmäßig",
+    "conjugation": {
+      "ich": "lerne",
+      "du": "lernst",
+      "er/sie/es": "lernt",
+      "wir": "lernen",
+      "ihr": "lernt",
+      "sie/Sie": "lernen"
+    },
+    "specialChanges": [],
+    "valency": [
+      {
+        "id": "lernen-akk",
+        "usage": "etwas lernen",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "學習科目、語言或知識。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Wir lernen Deutsch.",
+        "meaning": "我們學德文。",
+        "translation": "我們學德文。",
+        "context": "常見用法",
+        "valencyId": "lernen-akk"
+      },
+      {
+        "sentence": "Die Kinder lernen neue Wörter.",
+        "translation": "孩子們學習新單字。",
+        "context": "學習新知",
+        "grammarNote": "neue Wörter 是 Akkusativ 受詞。",
+        "valencyId": "lernen-akk"
+      }
+    ],
+    "topic": [
+      "學校"
+    ],
+    "meanings": [
+      "學習",
+      "記住"
+    ]
+  },
+  {
+    "id": "verb-003",
+    "infinitive": "kaufen",
+    "meaning": "買",
+    "type": "regelmäßig",
+    "conjugation": {
+      "ich": "kaufe",
+      "du": "kaufst",
+      "er/sie/es": "kauft",
+      "wir": "kaufen",
+      "ihr": "kauft",
+      "sie/Sie": "kaufen"
+    },
+    "specialChanges": [],
+    "valency": [
+      {
+        "id": "kaufen-akk",
+        "usage": "etwas kaufen",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "購買物品。"
+      },
+      {
+        "id": "kaufen-dat-akk",
+        "usage": "jemandem etwas kaufen",
+        "type": "vt",
+        "case": "Dativ + Akkusativ",
+        "meaning": "替某人購買某物。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Sie kauft einen Apfel.",
+        "meaning": "她買一顆蘋果。",
+        "translation": "她買一顆蘋果。",
+        "context": "常見用法",
+        "valencyId": "kaufen-akk"
+      },
+      {
+        "sentence": "Ich kaufe ein Buch.",
+        "translation": "我買一本書。",
+        "context": "購買物品",
+        "grammarNote": "ein Buch 是 Akkusativ 受詞。",
+        "valencyId": "kaufen-akk"
+      },
+      {
+        "sentence": "Ich kaufe meiner Mutter eine Tasche.",
+        "translation": "我買一個包包給媽媽。",
+        "context": "替別人購物",
+        "grammarNote": "meiner Mutter 是 Dativ；eine Tasche 是 Akkusativ。",
+        "valencyId": "kaufen-dat-akk"
+      },
+      {
+        "sentence": "Möchtest du dieses Auto kaufen?",
+        "translation": "你想買這輛車嗎？",
+        "context": "詢問購買意願",
+        "grammarNote": "dieses Auto 是 Akkusativ 受詞。",
+        "valencyId": "kaufen-akk"
+      }
+    ],
+    "topic": [
+      "日常生活"
+    ],
+    "meanings": [
+      "購買",
+      "替某人購買"
+    ]
+  },
+  {
+    "id": "verb-004",
+    "infinitive": "fahren",
+    "meaning": "開車；搭乘；行駛",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "fahre",
+      "du": "fährst",
+      "er/sie/es": "fährt",
+      "wir": "fahren",
+      "ihr": "fahrt",
+      "sie/Sie": "fahren"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "ä",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "ä",
+        "mode": "substring",
+        "note": "a → ä（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "fahren-intransitiv",
+        "usage": "fahren / mit etwas fahren",
+        "type": "vi",
+        "meaning": "乘車或駕駛前往某處。",
+        "grammarNote": "交通工具常以 mit + Dativ 表示。"
+      },
+      {
+        "id": "fahren-mit",
+        "usage": "mit einem Verkehrsmittel fahren",
+        "type": "vi",
+        "preposition": "mit",
+        "case": "Dativ",
+        "meaning": "表示搭乘或使用的交通工具。",
+        "grammarNote": "mit 後接 Dativ。"
+      },
+      {
+        "id": "fahren-akk",
+        "usage": "ein Fahrzeug fahren",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "駕駛某種車輛。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Er fährt mit dem Bus.",
+        "meaning": "他搭公車。",
+        "translation": "他搭公車。",
+        "context": "常見用法",
+        "valencyId": "fahren-mit"
+      },
+      {
+        "sentence": "Wir fahren morgen nach Berlin.",
+        "translation": "我們明天開車／搭車去柏林。",
+        "context": "前往目的地",
+        "grammarNote": "城市名前常用 nach 表示前往。",
+        "valencyId": "fahren-intransitiv"
+      },
+      {
+        "sentence": "Er fährt einen alten Wagen.",
+        "translation": "他開一輛老車。",
+        "context": "駕駛車輛",
+        "grammarNote": "einen alten Wagen 是 Akkusativ 受詞。",
+        "valencyId": "fahren-akk"
+      }
+    ],
+    "topic": [
+      "移動"
+    ],
+    "meanings": [
+      "駕駛",
+      "搭乘",
+      "行駛"
+    ]
+  },
+  {
+    "id": "verb-005",
+    "infinitive": "sprechen",
+    "meaning": "說話",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "spreche",
+      "du": "sprichst",
+      "er/sie/es": "spricht",
+      "wir": "sprechen",
+      "ihr": "sprecht",
+      "sie/Sie": "sprechen"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "i",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "i",
+        "mode": "substring",
+        "note": "e → i（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "sprechen-intransitiv",
+        "usage": "sprechen",
+        "type": "vi",
+        "meaning": "說話或交談。"
+      },
+      {
+        "id": "sprechen-mit",
+        "usage": "mit jemandem sprechen",
+        "type": "vi",
+        "preposition": "mit",
+        "case": "Dativ",
+        "meaning": "與某人交談。"
+      },
+      {
+        "id": "sprechen-akk",
+        "usage": "etwas / eine Sprache sprechen",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "說某種語言或說出某些話。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Ich spreche mit dem Lehrer.",
+        "meaning": "我和老師說話。",
+        "translation": "我和老師說話。",
+        "context": "常見用法",
+        "valencyId": "sprechen-intransitiv"
+      },
+      {
+        "sentence": "Sie spricht drei Sprachen.",
+        "translation": "她會說三種語言。",
+        "context": "描述語言能力",
+        "grammarNote": "drei Sprachen 是 Akkusativ 受詞。",
+        "valencyId": "sprechen-akk"
+      },
+      {
+        "sentence": "Wir sprechen morgen mit dem Lehrer.",
+        "translation": "我們明天和老師談話。",
+        "context": "與人交談",
+        "grammarNote": "mit dem Lehrer：mit + Dativ。",
+        "valencyId": "sprechen-mit"
+      }
+    ],
+    "topic": [
+      "日常生活"
+    ],
+    "meanings": [
+      "說話",
+      "交談",
+      "說出"
+    ]
+  },
+  {
+    "id": "verb-006",
+    "infinitive": "geben",
+    "meaning": "給",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "gebe",
+      "du": "gibst",
+      "er/sie/es": "gibt",
+      "wir": "geben",
+      "ihr": "gebt",
+      "sie/Sie": "geben"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "i",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "i",
+        "mode": "substring",
+        "note": "e → i（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "geben-dat-akk",
+        "usage": "jemandem etwas geben",
+        "type": "vt",
+        "case": "Dativ + Akkusativ",
+        "meaning": "給某人某物。",
+        "grammarNote": "接受者用 Dativ，交付的物品用 Akkusativ。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Er gibt dem Kind ein Buch.",
+        "meaning": "他給孩子一本書。",
+        "translation": "他給孩子一本書。",
+        "context": "常見用法",
+        "valencyId": "geben-dat-akk"
+      },
+      {
+        "sentence": "Kannst du mir bitte das Salz geben?",
+        "translation": "你可以把鹽遞給我嗎？",
+        "context": "請求遞交物品",
+        "grammarNote": "mir 是 Dativ；das Salz 是 Akkusativ。",
+        "valencyId": "geben-dat-akk"
+      }
+    ],
+    "topic": [
+      "日常生活"
+    ],
+    "meanings": [
+      "給",
+      "交給",
+      "提供"
+    ]
+  },
+  {
+    "id": "verb-007",
+    "infinitive": "nehmen",
+    "meaning": "拿；取",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "nehme",
+      "du": "nimmst",
+      "er/sie/es": "nimmt",
+      "wir": "nehmen",
+      "ihr": "nehmt",
+      "sie/Sie": "nehmen"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "i",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "i",
+        "mode": "substring",
+        "note": "e → i（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "nehmen-akk",
+        "usage": "etwas nehmen",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "拿取或選擇某物。"
+      },
+      {
+        "id": "nehmen-dat-akk",
+        "usage": "jemandem etwas nehmen",
+        "type": "vt",
+        "case": "Dativ + Akkusativ",
+        "meaning": "從某人那裡拿走某物。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Sie nimmt den Zug.",
+        "meaning": "她搭火車。",
+        "translation": "她搭火車。",
+        "context": "常見用法",
+        "valencyId": "nehmen-akk"
+      },
+      {
+        "sentence": "Nimm bitte einen Regenschirm.",
+        "translation": "請拿一把雨傘。",
+        "context": "拿取物品",
+        "grammarNote": "einen Regenschirm 是 Akkusativ 受詞。",
+        "valencyId": "nehmen-akk"
+      },
+      {
+        "sentence": "Der Wind nimmt mir den Hut weg.",
+        "translation": "風把我的帽子吹走了。",
+        "context": "從某人手中拿走",
+        "grammarNote": "mir 是 Dativ；den Hut 是 Akkusativ。",
+        "valencyId": "nehmen-dat-akk"
+      }
+    ],
+    "topic": [
+      "移動",
+      "日常生活"
+    ],
+    "meanings": [
+      "拿取",
+      "選擇",
+      "搭乘",
+      "拿走"
+    ]
+  },
+  {
+    "id": "verb-008",
+    "infinitive": "laufen",
+    "meaning": "跑；步行",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "laufe",
+      "du": "läufst",
+      "er/sie/es": "läuft",
+      "wir": "laufen",
+      "ihr": "lauft",
+      "sie/Sie": "laufen"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "äu",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "äu",
+        "mode": "substring",
+        "note": "au → äu（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "laufen-intransitiv",
+        "usage": "laufen",
+        "type": "vi",
+        "meaning": "跑步或步行。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Das Kind läuft schnell.",
+        "meaning": "孩子跑得很快。",
+        "translation": "孩子跑得很快。",
+        "context": "常見用法",
+        "valencyId": "laufen-intransitiv"
+      },
+      {
+        "sentence": "Am Wochenende laufen wir im Park.",
+        "translation": "週末我們在公園跑步。",
+        "context": "休閒運動",
+        "grammarNote": "laufen 在此不帶直接受詞。",
+        "valencyId": "laufen-intransitiv"
+      }
+    ],
+    "topic": [
+      "移動"
+    ],
+    "meanings": [
+      "跑步",
+      "步行"
+    ]
+  },
+  {
+    "id": "verb-009",
+    "infinitive": "sein",
+    "meaning": "是；存在",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "bin",
+      "du": "bist",
+      "er/sie/es": "ist",
+      "wir": "sind",
+      "ihr": "seid",
+      "sie/Sie": "sind"
+    },
+    "specialChanges": [
+      {
+        "person": "ich",
+        "highlight": "bin",
+        "mode": "whole"
+      },
+      {
+        "person": "du",
+        "highlight": "bist",
+        "mode": "whole"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "ist",
+        "mode": "whole",
+        "note": "完全不規則變位"
+      }
+    ],
+    "valency": [
+      {
+        "id": "sein-kopula",
+        "usage": "jemand / etwas sein",
+        "type": "vi",
+        "meaning": "表示身分或狀態。",
+        "grammarNote": "後接名詞補語或形容詞；補語不是 Akkusativ 受詞。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Ich bin Student.",
+        "meaning": "我是學生。",
+        "translation": "我是學生。",
+        "context": "常見用法",
+        "valencyId": "sein-kopula"
+      },
+      {
+        "sentence": "Meine Eltern sind heute zu Hause.",
+        "translation": "我父母今天在家。",
+        "context": "描述所在位置",
+        "grammarNote": "sein 表示狀態／位置，zu Hause 作補充資訊。",
+        "valencyId": "sein-kopula"
+      }
+    ],
+    "topic": [
+      "日常生活",
+      "學校"
+    ],
+    "meanings": [
+      "是",
+      "處於某種狀態"
+    ]
+  },
+  {
+    "id": "verb-010",
+    "infinitive": "haben",
+    "meaning": "有",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "habe",
+      "du": "hast",
+      "er/sie/es": "hat",
+      "wir": "haben",
+      "ihr": "habt",
+      "sie/Sie": "haben"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "hast",
+        "mode": "whole"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "hat",
+        "mode": "whole",
+        "note": "du、er/sie/es 省略詞幹中的 b"
+      }
+    ],
+    "valency": [
+      {
+        "id": "haben-akk",
+        "usage": "etwas haben",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "擁有某物。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Wir haben einen Hund.",
+        "meaning": "我們有一隻狗。",
+        "translation": "我們有一隻狗。",
+        "context": "常見用法",
+        "valencyId": "haben-akk"
+      },
+      {
+        "sentence": "Hast du heute Zeit?",
+        "translation": "你今天有空嗎？",
+        "context": "詢問是否有空",
+        "grammarNote": "Zeit 是 Akkusativ 受詞。",
+        "valencyId": "haben-akk"
+      }
+    ],
+    "topic": [
+      "日常生活"
+    ],
+    "meanings": [
+      "有",
+      "擁有"
+    ]
+  },
+  {
+    "id": "verb-011",
+    "infinitive": "werden",
+    "meaning": "成為；將會",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "werde",
+      "du": "wirst",
+      "er/sie/es": "wird",
+      "wir": "werden",
+      "ihr": "werdet",
+      "sie/Sie": "werden"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "i",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "i",
+        "mode": "substring",
+        "note": "e → i（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "werden-kopula",
+        "usage": "etwas werden",
+        "type": "vi",
+        "meaning": "表示變成某種身分或狀態。",
+        "grammarNote": "後接名詞補語或形容詞；werden 也可作助動詞。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Es wird kalt.",
+        "meaning": "天氣變冷了。",
+        "translation": "天氣變冷了。",
+        "context": "常見用法",
+        "valencyId": "werden-kopula"
+      },
+      {
+        "sentence": "Nach dem Studium wird sie Ärztin.",
+        "translation": "她畢業後會成為醫生。",
+        "context": "描述身分改變",
+        "grammarNote": "Ärztin 是主詞補語，不是 Akkusativ 受詞。",
+        "valencyId": "werden-kopula"
+      }
+    ],
+    "topic": [
+      "日常生活"
+    ],
+    "meanings": [
+      "成為",
+      "變得",
+      "將會"
+    ]
+  },
+  {
+    "id": "verb-012",
+    "infinitive": "wissen",
+    "meaning": "知道",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "weiß",
+      "du": "weißt",
+      "er/sie/es": "weiß",
+      "wir": "wissen",
+      "ihr": "wisst",
+      "sie/Sie": "wissen"
+    },
+    "specialChanges": [
+      {
+        "person": "ich",
+        "highlight": "weiß",
+        "mode": "whole"
+      },
+      {
+        "person": "du",
+        "highlight": "weißt",
+        "mode": "whole"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "weiß",
+        "mode": "whole",
+        "note": "特殊變位：ich weiß、du weißt、er/sie/es weiß"
+      }
+    ],
+    "valency": [
+      {
+        "id": "wissen-akk",
+        "usage": "etwas wissen",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "知道某件事或某項資訊。",
+        "grammarNote": "也可接 dass 子句或間接問句。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Ich weiß die Antwort.",
+        "meaning": "我知道答案。",
+        "translation": "我知道答案。",
+        "context": "常見用法",
+        "valencyId": "wissen-akk"
+      },
+      {
+        "sentence": "Weißt du, wann der Zug kommt?",
+        "translation": "你知道火車什麼時候到嗎？",
+        "context": "詢問已知資訊",
+        "grammarNote": "wann 引導間接問句。",
+        "valencyId": "wissen-akk"
+      }
+    ],
+    "topic": [
+      "學校"
+    ],
+    "meanings": [
+      "知道",
+      "知悉"
+    ]
+  },
+  {
+    "id": "verb-013",
+    "infinitive": "arbeiten",
+    "meaning": "工作",
+    "type": "regelmäßig",
+    "conjugation": {
+      "ich": "arbeite",
+      "du": "arbeitest",
+      "er/sie/es": "arbeitet",
+      "wir": "arbeiten",
+      "ihr": "arbeitet",
+      "sie/Sie": "arbeiten"
+    },
+    "specialChanges": [],
+    "valency": [
+      {
+        "id": "arbeiten-intransitiv",
+        "usage": "arbeiten",
+        "type": "vi",
+        "meaning": "工作。"
+      },
+      {
+        "id": "arbeiten-an",
+        "usage": "an etwas arbeiten",
+        "type": "vi",
+        "preposition": "an",
+        "case": "Dativ",
+        "meaning": "從事或進行某項工作。"
+      },
+      {
+        "id": "arbeiten-fuer",
+        "usage": "für jemanden / etwas arbeiten",
+        "type": "vi",
+        "preposition": "für",
+        "case": "Akkusativ",
+        "meaning": "為某人或機構工作。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Er arbeitet heute.",
+        "meaning": "他今天工作。",
+        "translation": "他今天工作。",
+        "context": "常見用法",
+        "valencyId": "arbeiten-intransitiv"
+      },
+      {
+        "sentence": "Sie arbeitet an einem neuen Projekt.",
+        "translation": "她正在做一個新專案。",
+        "context": "進行工作項目",
+        "grammarNote": "an + Dativ；einem neuen Projekt 為 Dativ。",
+        "valencyId": "arbeiten-an"
+      },
+      {
+        "sentence": "Mein Bruder arbeitet für eine kleine Firma.",
+        "translation": "我哥哥在一家小公司工作。",
+        "context": "描述任職對象",
+        "grammarNote": "für + Akkusativ。",
+        "valencyId": "arbeiten-fuer"
+      }
+    ],
+    "topic": [
+      "日常生活"
+    ],
+    "meanings": [
+      "工作",
+      "從事某項工作"
+    ]
+  },
+  {
+    "id": "verb-014",
+    "infinitive": "heißen",
+    "meaning": "名叫；稱為",
+    "type": "regelmäßig",
+    "conjugation": {
+      "ich": "heiße",
+      "du": "heißt",
+      "er/sie/es": "heißt",
+      "wir": "heißen",
+      "ihr": "heißt",
+      "sie/Sie": "heißen"
+    },
+    "specialChanges": [],
+    "valency": [
+      {
+        "id": "heissen-name",
+        "usage": "jemand / etwas heißen",
+        "type": "vi",
+        "meaning": "表示姓名或名稱。",
+        "grammarNote": "也可用 Was heißt ...? 詢問詞語意思。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Ich heiße Anna.",
+        "meaning": "我叫 Anna。",
+        "translation": "我叫 Anna。",
+        "context": "常見用法",
+        "valencyId": "heissen-name"
+      },
+      {
+        "sentence": "Wie heißt deine neue Lehrerin?",
+        "translation": "你的新老師叫什麼名字？",
+        "context": "詢問姓名",
+        "grammarNote": "Wie heißt ...? 是詢問姓名的常見句型。",
+        "valencyId": "heissen-name"
+      }
+    ],
+    "topic": [
+      "人物"
+    ],
+    "meanings": [
+      "名叫",
+      "稱為",
+      "意思是"
+    ]
+  },
+  {
+    "id": "verb-015",
+    "infinitive": "essen",
+    "meaning": "吃",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "esse",
+      "du": "isst",
+      "er/sie/es": "isst",
+      "wir": "essen",
+      "ihr": "esst",
+      "sie/Sie": "essen"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "i",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "i",
+        "mode": "substring",
+        "note": "e → i（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "essen-akk",
+        "usage": "etwas essen",
+        "type": "vt",
+        "case": "Akkusativ",
+        "meaning": "吃某種食物。"
+      },
+      {
+        "id": "essen-intransitiv",
+        "usage": "essen",
+        "type": "vi",
+        "meaning": "用餐，未明說食物受詞。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Sie isst einen Apfel.",
+        "meaning": "她吃一顆蘋果。",
+        "translation": "她吃一顆蘋果。",
+        "context": "常見用法",
+        "valencyId": "essen-akk"
+      },
+      {
+        "sentence": "Wir essen heute zusammen.",
+        "translation": "我們今天一起用餐。",
+        "context": "一起用餐",
+        "grammarNote": "未明說食物受詞，因此用 vi 用法。",
+        "valencyId": "essen-intransitiv"
+      }
+    ],
+    "topic": [
+      "食物",
+      "日常生活"
+    ],
+    "meanings": [
+      "吃",
+      "用餐"
+    ]
+  },
+  {
+    "id": "verb-016",
+    "infinitive": "helfen",
+    "meaning": "幫助",
+    "type": "unregelmäßig",
+    "conjugation": {
+      "ich": "helfe",
+      "du": "hilfst",
+      "er/sie/es": "hilft",
+      "wir": "helfen",
+      "ihr": "helft",
+      "sie/Sie": "helfen"
+    },
+    "specialChanges": [
+      {
+        "person": "du",
+        "highlight": "i",
+        "mode": "substring"
+      },
+      {
+        "person": "er/sie/es",
+        "highlight": "i",
+        "mode": "substring",
+        "note": "e → i（du、er/sie/es）"
+      }
+    ],
+    "valency": [
+      {
+        "id": "helfen-dat",
+        "usage": "jemandem helfen",
+        "type": "vi",
+        "case": "Dativ",
+        "meaning": "幫助某人。",
+        "grammarNote": "helfen 支配 Dativ。"
+      },
+      {
+        "id": "helfen-bei",
+        "usage": "jemandem bei etwas helfen",
+        "type": "vi",
+        "case": "Dativ",
+        "preposition": "bei",
+        "meaning": "在某件事上幫助某人。",
+        "grammarNote": "受助者用 Dativ；bei 後接 Dativ。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Ich helfe dem Kind.",
+        "meaning": "我幫助那個孩子。",
+        "translation": "我幫助那個孩子。",
+        "context": "常見用法",
+        "valencyId": "helfen-dat"
+      },
+      {
+        "sentence": "Kannst du mir bei den Hausaufgaben helfen?",
+        "translation": "你可以幫我做作業嗎？",
+        "context": "在事情上提供協助",
+        "grammarNote": "mir 是 Dativ；bei den Hausaufgaben 是 bei + Dativ。",
+        "valencyId": "helfen-bei"
+      }
+    ],
+    "topic": [
+      "日常生活"
+    ],
+    "meanings": [
+      "幫助",
+      "協助"
+    ]
+  },
+  {
+    "id": "verb-017",
+    "infinitive": "warten",
+    "meaning": "等待",
+    "type": "regelmäßig",
+    "conjugation": {
+      "ich": "warte",
+      "du": "wartest",
+      "er/sie/es": "wartet",
+      "wir": "warten",
+      "ihr": "wartet",
+      "sie/Sie": "warten"
+    },
+    "specialChanges": [],
+    "valency": [
+      {
+        "id": "warten-auf",
+        "usage": "auf jemanden / etwas warten",
+        "type": "vi",
+        "preposition": "auf",
+        "case": "Akkusativ",
+        "meaning": "等待某人或某物。"
+      },
+      {
+        "id": "warten-intransitiv",
+        "usage": "warten",
+        "type": "vi",
+        "meaning": "等待，未明說等待對象。"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "Wir warten auf den Bus.",
+        "meaning": "我們在等公車。",
+        "translation": "我們在等公車。",
+        "context": "常見用法",
+        "valencyId": "warten-auf"
+      },
+      {
+        "sentence": "Die Gäste warten draußen.",
+        "translation": "客人在外面等候。",
+        "context": "等待但未說明對象",
+        "grammarNote": "未明說等待對象。",
+        "valencyId": "warten-intransitiv"
+      }
+    ],
+    "topic": [
+      "日常生活",
+      "移動"
+    ],
+    "meanings": [
+      "等待",
+      "等候"
+    ]
+  }
 ]

@@ -1,55 +1,347 @@
-.verb-layout { margin-top: 24px; }
+/* 動詞區以變位表為主，不呈現名詞式索引面板。 */
+.verb-study-area {
+  margin: 24px 0 32px;
+}
 
-.verb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.verb-study-area[hidden] {
+  display: none;
+}
 
-.verb-card { min-width: 0; padding: 16px; border: 1px solid #e8ece8; border-radius: 10px; background: #fff; }
+.verb-heading-row {
+  margin-bottom: 18px;
+}
 
-.verb-card:hover { border-color: #c6d4ca; }
+.verb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 
-.verb-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.verb-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e4e9e4;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
 
-.verb-meta span { padding: 4px 7px; border-radius: 5px; background: #f2f6f2; color: #728278; font-size: 9px; }
+.verb-card:hover,
+.verb-card:focus-visible {
+  border-color: #a9c0af;
+  box-shadow: 0 5px 18px rgba(36, 70, 56, .08);
+  transform: translateY(-1px);
+}
 
-.verb-word { margin: 12px 0 2px; color: #25382e; font-size: 23px; font-weight: 600; }
+.verb-card:focus-visible {
+  outline: 3px solid rgba(67, 123, 94, .28);
+  outline-offset: 2px;
+}
 
-.verb-meaning { margin: 0 0 12px; color: #7f8982; font-size: 10px; }
+.verb-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
 
-.conjugation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #eff1ef; border-left: 1px solid #eff1ef; }
+.verb-word {
+  margin: 0;
+  color: #25382e;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
 
-.conjugation-cell { min-width: 0; padding: 8px; display: grid; gap: 4px; border-right: 1px solid #eff1ef; border-bottom: 1px solid #eff1ef; }
+.verb-type {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+}
 
-.person-label { color: #98a19b; font-size: 9px; }
+.verb-type-regular {
+  background: #f1f5f0;
+  color: #668363;
+}
 
-.conjugation-cell strong { color: #43564a; font-size: 12px; font-weight: 600; }
+.verb-type-irregular {
+  background: #fbf2ed;
+  color: #b86d4b;
+}
 
-.special-highlight { color: #c66b45; font-weight: 800; }
+.verb-meaning {
+  margin: 4px 0 14px;
+  color: #7f8982;
+  font-size: 11px;
+}
 
-.special-note { min-height: 30px; margin: 9px 0 0; color: #78877d; font-size: 9px; }
+.conjugation-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
 
-.verb-example { padding-top: 9px; border-top: 1px solid #eff1ef; }
+.conjugation-table tr {
+  border-top: 1px solid #edf0ed;
+}
 
-.verb-example p { margin: 0 0 4px; color: #49574e; font-size: 10px; }
+.conjugation-table tr:last-child {
+  border-bottom: 1px solid #edf0ed;
+}
 
-.verb-example span { color: #939c96; font-size: 9px; }
+.conjugation-table th,
+.conjugation-table td {
+  padding: 7px 10px;
+  vertical-align: middle;
+}
 
-.verb-clear { margin-top: 5px; }
+.conjugation-table th {
+  width: 42%;
+  color: #8a958d;
+  font-size: 10px;
+  font-weight: 500;
+}
 
-@media (max-width: 680px) {
-  .verb-grid { gap: 8px; }
+.conjugation-table td {
+  color: #43564a;
+  font-size: 13px;
+}
+
+.conjugated-form {
+  font-weight: 700;
+}
+
+.verb-card-hint {
+  display: block;
+  margin-top: 11px;
+  color: #91a097;
+  font-size: 9px;
+  text-align: right;
+}
+
+.special-highlight {
+  color: #c66b45;
+  font-weight: 800;
+}
+
+.verb-dialog {
+  width: min(860px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dfe6df;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.verb-dialog::backdrop {
+  background: rgba(25, 38, 31, .48);
+  backdrop-filter: blur(2px);
+}
+
+.verb-modal-open {
+  overflow: hidden;
+}
+
+.verb-dialog-panel {
+  position: relative;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: 28px clamp(18px, 4vw, 38px) 34px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.verb-dialog-close {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  float: right;
+  width: 36px;
+  height: 36px;
+  margin: -8px -10px 0 12px;
+  border: 1px solid #e5eae5;
+  border-radius: 50%;
+  background: #fff;
+  color: #64746a;
+  cursor: pointer;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.verb-dialog-close:hover {
+  border-color: #b8cbbc;
+  background: #f4f8f4;
+}
+
+.verb-dialog-close:focus-visible {
+  outline: 3px solid rgba(67, 123, 94, .3);
+  outline-offset: 2px;
+}
+
+.verb-detail-header {
+  padding: 0 0 20px;
+  border-bottom: 1px solid #e9eeea;
+}
+
+.verb-detail-header .section-kicker {
+  margin-bottom: 7px;
+}
+
+.verb-detail-title {
+  margin: 0;
+  color: #25382e;
+  font-size: clamp(27px, 5vw, 36px);
+  letter-spacing: -.04em;
+}
+
+.verb-detail-meaning {
+  margin: 4px 0 12px;
+  color: #78877d;
+  font-size: 13px;
+}
+
+.verb-detail-section {
+  padding-top: 22px;
+}
+
+.verb-detail-heading {
+  margin: 0 0 11px;
+  color: #394e41;
+  font-size: 15px;
+  letter-spacing: -.02em;
+}
+
+.verb-detail-section .conjugation-table {
+  max-width: 620px;
+  border: 1px solid #e9eeea;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.verb-special-note {
+  margin: 0;
+  color: #78877d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.verb-valency-list,
+.verb-examples-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.verb-valency-item,
+.verb-example-item {
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid #e8ede8;
+  border-radius: 9px;
+  background: #fbfcfb;
+}
+
+.valency-usage {
+  margin: 0 0 9px;
+  color: #365442;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.valency-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.valency-label {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #edf3ee;
+  color: #63796a;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.valency-meaning,
+.grammar-note,
+.example-valency {
+  margin: 0;
+  color: #748078;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.grammar-note {
+  margin-top: 7px;
+  color: #8a766a;
+}
+
+.example-context {
+  margin: 0 0 8px;
+  color: #9a765f;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.example-sentence {
+  margin: 0 0 5px;
+  color: #34483b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.example-translation {
+  margin: 0;
+  color: #7c8780;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.example-valency {
+  margin-top: 7px;
+  color: #75867a;
 }
 
 @media (max-width: 680px) {
-  .verb-card { padding: 12px 11px; }
-}
-
-@media (max-width: 680px) {
-  .verb-word { font-size: 21px; }
-}
-
-@media (max-width: 680px) {
-  .conjugation-cell { padding: 6px; }
-}
-
-@media (max-width: 380px) {
-  .verb-grid { grid-template-columns: 1fr; }
+  .verb-study-area {
+    margin-top: 17px;
+  }
+  .verb-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .verb-card {
+    padding: 15px;
+  }
+  .conjugation-table th,
+  .conjugation-table td {
+    padding: 7px 9px;
+  }
+  .verb-dialog {
+    width: calc(100vw - 18px);
+    max-height: calc(100vh - 18px);
+    max-height: calc(100dvh - 18px);
+    border-radius: 13px;
+  }
+  .verb-dialog-panel {
+    max-height: calc(100vh - 18px);
+    max-height: calc(100dvh - 18px);
+    padding: 22px 16px 26px;
+  }
+  .verb-valency-list,
+  .verb-examples-list {
+    grid-template-columns: 1fr;
+  }
 }

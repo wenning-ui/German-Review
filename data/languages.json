@@ -1,0 +1,95 @@
+[
+  {
+    "id": "deutsch",
+    "nameGerman": "Deutsch",
+    "nameChinese": "德文",
+    "group": "none",
+    "countryGerman": null,
+    "ipa": "ˈdɔʏtʃ",
+    "highlights": [
+      "eu"
+    ]
+  },
+  {
+    "id": "englisch",
+    "nameGerman": "Englisch",
+    "nameChinese": "英文",
+    "group": "isch",
+    "countryGerman": "England",
+    "ipa": "ˈɛŋlɪʃ",
+    "highlights": []
+  },
+  {
+    "id": "japanisch",
+    "nameGerman": "Japanisch",
+    "nameChinese": "日文",
+    "group": "isch",
+    "countryGerman": "Japan",
+    "ipa": "japaˈnɪʃ",
+    "highlights": []
+  },
+  {
+    "id": "franzoesisch",
+    "nameGerman": "Französisch",
+    "nameChinese": "法文",
+    "group": "special",
+    "countryGerman": "Frankreich",
+    "ipa": "fʁanˈtsøːzɪʃ",
+    "highlights": [
+      "ö"
+    ]
+  },
+  {
+    "id": "italienisch",
+    "nameGerman": "Italienisch",
+    "nameChinese": "義大利文",
+    "group": "isch",
+    "countryGerman": "Italien",
+    "ipa": "italiˈeːnɪʃ",
+    "highlights": [
+      "ie"
+    ]
+  },
+  {
+    "id": "spanisch",
+    "nameGerman": "Spanisch",
+    "nameChinese": "西班牙文",
+    "group": "isch",
+    "countryGerman": "Spanien",
+    "ipa": "ˈʃpaːnɪʃ",
+    "highlights": []
+  },
+  {
+    "id": "chinesisch",
+    "nameGerman": "Chinesisch",
+    "nameChinese": "中文",
+    "group": "isch",
+    "countryGerman": "China",
+    "ipa": "çiˈneːzɪʃ",
+    "highlights": [
+      "ch"
+    ]
+  },
+  {
+    "id": "tuerkisch",
+    "nameGerman": "Türkisch",
+    "nameChinese": "土耳其語",
+    "group": "isch",
+    "countryGerman": "Türkei",
+    "ipa": "ˈtʏʁkɪʃ",
+    "highlights": [
+      "ü"
+    ]
+  },
+  {
+    "id": "niederlaendisch",
+    "nameGerman": "Niederländisch",
+    "nameChinese": "荷蘭語",
+    "group": "special",
+    "countryGerman": "Niederlande",
+    "ipa": "ˈniːdɐlɛndɪʃ",
+    "highlights": [
+      "ie"
+    ]
+  }
+]

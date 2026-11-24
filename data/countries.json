@@ -1,0 +1,301 @@
+[
+  {
+    "id": "deutschland",
+    "nameGerman": "Deutschland",
+    "nameChinese": "德國",
+    "article": null,
+    "languageIds": [
+      "deutsch"
+    ],
+    "prepositions": {
+      "aus": "aus Deutschland",
+      "location": "in Deutschland",
+      "destination": "nach Deutschland",
+      "destinationWithIn": null
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Ich lebe in Deutschland.",
+        "translation": "我住在德國。",
+        "patternId": "in-dativ"
+      },
+      {
+        "sentence": "Ich fahre nach Deutschland.",
+        "translation": "我前往德國。",
+        "patternId": "nach-country"
+      }
+    ]
+  },
+  {
+    "id": "oesterreich",
+    "nameGerman": "Österreich",
+    "nameChinese": "奧地利",
+    "article": null,
+    "languageIds": [
+      "deutsch"
+    ],
+    "prepositions": {
+      "aus": "aus Österreich",
+      "location": "in Österreich",
+      "destination": "nach Österreich",
+      "destinationWithIn": null
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Sie kommt aus Österreich.",
+        "translation": "她來自奧地利。",
+        "patternId": "aus-dativ"
+      },
+      {
+        "sentence": "Wir fahren nach Österreich.",
+        "translation": "我們前往奧地利。",
+        "patternId": "nach-country"
+      }
+    ]
+  },
+  {
+    "id": "schweiz",
+    "nameGerman": "Schweiz",
+    "nameChinese": "瑞士",
+    "article": "die",
+    "languageIds": [
+      "deutsch",
+      "franzoesisch",
+      "italienisch"
+    ],
+    "prepositions": {
+      "aus": "aus der Schweiz",
+      "location": "in der Schweiz",
+      "destination": null,
+      "destinationWithIn": "in die Schweiz"
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Er lebt in der Schweiz.",
+        "translation": "他住在瑞士。",
+        "patternId": "in-dativ"
+      },
+      {
+        "sentence": "Sie fährt in die Schweiz.",
+        "translation": "她前往瑞士。",
+        "patternId": "in-akkusativ"
+      }
+    ]
+  },
+  {
+    "id": "usa",
+    "nameGerman": "USA",
+    "nameChinese": "美國",
+    "article": "die",
+    "languageIds": [
+      "englisch"
+    ],
+    "prepositions": {
+      "aus": "aus den USA",
+      "location": "in den USA",
+      "destination": null,
+      "destinationWithIn": "in die USA"
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Ich komme aus den USA.",
+        "translation": "我來自美國。",
+        "patternId": "aus-dativ"
+      },
+      {
+        "sentence": "Sie lebt in den USA.",
+        "translation": "她住在美國。",
+        "patternId": "in-dativ"
+      }
+    ]
+  },
+  {
+    "id": "japan",
+    "nameGerman": "Japan",
+    "nameChinese": "日本",
+    "article": null,
+    "languageIds": [
+      "japanisch"
+    ],
+    "prepositions": {
+      "aus": "aus Japan",
+      "location": "in Japan",
+      "destination": "nach Japan",
+      "destinationWithIn": null
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Meine Freundin kommt aus Japan.",
+        "translation": "我的朋友來自日本。",
+        "patternId": "aus-dativ"
+      },
+      {
+        "sentence": "Ich reise nach Japan.",
+        "translation": "我前往日本。",
+        "patternId": "nach-country"
+      }
+    ]
+  },
+  {
+    "id": "frankreich",
+    "nameGerman": "Frankreich",
+    "nameChinese": "法國",
+    "article": null,
+    "languageIds": [
+      "franzoesisch"
+    ],
+    "prepositions": {
+      "aus": "aus Frankreich",
+      "location": "in Frankreich",
+      "destination": "nach Frankreich",
+      "destinationWithIn": null
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Er arbeitet in Frankreich.",
+        "translation": "他在法國工作。",
+        "patternId": "in-dativ"
+      },
+      {
+        "sentence": "Ich fahre nach Frankreich.",
+        "translation": "我前往法國。",
+        "patternId": "nach-country"
+      }
+    ]
+  },
+  {
+    "id": "spanien",
+    "nameGerman": "Spanien",
+    "nameChinese": "西班牙",
+    "article": null,
+    "languageIds": [
+      "spanisch"
+    ],
+    "prepositions": {
+      "aus": "aus Spanien",
+      "location": "in Spanien",
+      "destination": "nach Spanien",
+      "destinationWithIn": null
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Sie wohnt in Spanien.",
+        "translation": "她住在西班牙。",
+        "patternId": "in-dativ"
+      },
+      {
+        "sentence": "Wir fliegen nach Spanien.",
+        "translation": "我們飛往西班牙。",
+        "patternId": "nach-country"
+      }
+    ]
+  },
+  {
+    "id": "taiwan",
+    "nameGerman": "Taiwan",
+    "nameChinese": "臺灣",
+    "article": null,
+    "languageIds": [
+      "chinesisch"
+    ],
+    "prepositions": {
+      "aus": "aus Taiwan",
+      "location": "in Taiwan",
+      "destination": "nach Taiwan",
+      "destinationWithIn": null
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Ich komme aus Taiwan.",
+        "translation": "我來自臺灣。",
+        "patternId": "aus-dativ"
+      },
+      {
+        "sentence": "Meine Familie lebt in Taiwan.",
+        "translation": "我家住在臺灣。",
+        "patternId": "in-dativ"
+      }
+    ]
+  },
+  {
+    "id": "china",
+    "nameGerman": "China",
+    "nameChinese": "中國",
+    "article": null,
+    "languageIds": [
+      "chinesisch"
+    ],
+    "prepositions": {
+      "aus": "aus China",
+      "location": "in China",
+      "destination": "nach China",
+      "destinationWithIn": null
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Er kommt aus China.",
+        "translation": "他來自中國。",
+        "patternId": "aus-dativ"
+      },
+      {
+        "sentence": "Wir reisen nach China.",
+        "translation": "我們前往中國。",
+        "patternId": "nach-country"
+      }
+    ]
+  },
+  {
+    "id": "tuerkei",
+    "nameGerman": "Türkei",
+    "nameChinese": "土耳其",
+    "article": "die",
+    "languageIds": [
+      "tuerkisch"
+    ],
+    "prepositions": {
+      "aus": "aus der Türkei",
+      "location": "in der Türkei",
+      "destination": null,
+      "destinationWithIn": "in die Türkei"
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Meine Nachbarn kommen aus der Türkei.",
+        "translation": "鄰居來自土耳其。",
+        "patternId": "aus-dativ"
+      },
+      {
+        "sentence": "Sie fliegt in die Türkei.",
+        "translation": "她飛往土耳其。",
+        "patternId": "in-akkusativ"
+      }
+    ]
+  },
+  {
+    "id": "niederlande",
+    "nameGerman": "Niederlande",
+    "nameChinese": "荷蘭",
+    "article": "die",
+    "languageIds": [
+      "niederlaendisch"
+    ],
+    "prepositions": {
+      "aus": "aus den Niederlanden",
+      "location": "in den Niederlanden",
+      "destination": null,
+      "destinationWithIn": "in die Niederlande"
+    },
+    "exampleSentences": [
+      {
+        "sentence": "Er kommt aus den Niederlanden.",
+        "translation": "他來自荷蘭。",
+        "patternId": "aus-dativ"
+      },
+      {
+        "sentence": "Wir fahren in die Niederlande.",
+        "translation": "我們前往荷蘭。",
+        "patternId": "in-akkusativ"
+      }
+    ]
+  }
+]

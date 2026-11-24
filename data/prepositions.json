@@ -1,0 +1,46 @@
+[
+  {
+    "id":"aus-dativ",
+    "title":"aus + Dativ",
+    "nameChinese":"來自某國",
+    "explanation":"aus 表示來源，後面的國名使用 Dativ。有冠詞時要配合變化。",
+    "examples":[
+      {"sentence":"Ich komme aus Taiwan.","translation":"我來自臺灣。"},
+      {"sentence":"Ich komme aus der Schweiz.","translation":"我來自瑞士。"},
+      {"sentence":"Ich komme aus den USA.","translation":"我來自美國。"}
+    ]
+  },
+  {
+    "id":"in-dativ",
+    "title":"in + Dativ",
+    "nameChinese":"在某國（位置）",
+    "explanation":"回答 Wo?（在哪裡）時，in 表示位置，使用 Dativ。有冠詞時依性、數變化。",
+    "examples":[
+      {"sentence":"Ich lebe in Deutschland.","translation":"我住在德國。"},
+      {"sentence":"Ich lebe in der Schweiz.","translation":"我住在瑞士。"},
+      {"sentence":"Ich lebe in den USA.","translation":"我住在美國。"}
+    ]
+  },
+  {
+    "id":"nach-country",
+    "title":"nach + 無冠詞國名",
+    "nameChinese":"前往無冠詞的國家",
+    "explanation":"回答 Wohin?（往哪裡）時，無冠詞國名前通常用 nach。",
+    "examples":[
+      {"sentence":"Ich fahre nach Deutschland.","translation":"我搭車前往德國。"},
+      {"sentence":"Ich fahre nach Japan.","translation":"我搭車前往日本。"},
+      {"sentence":"Ich fahre nach Taiwan.","translation":"我搭車前往臺灣。"}
+    ]
+  },
+  {
+    "id":"in-akkusativ",
+    "title":"in + Akkusativ",
+    "nameChinese":"進入／前往有冠詞的國家",
+    "explanation":"回答 Wohin? 表示方向或目的地時，in 後使用 Akkusativ。遇到有冠詞的國名，冠詞也要變格。",
+    "examples":[
+      {"sentence":"Ich fahre in die Schweiz.","translation":"我搭車前往瑞士。"},
+      {"sentence":"Ich fahre in die USA.","translation":"我搭車前往美國。"},
+      {"sentence":"Ich fahre in die Niederlande.","translation":"我搭車前往荷蘭。"}
+    ]
+  }
+]

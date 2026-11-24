@@ -1,12 +1,33 @@
 import { validateNouns } from '../data.js';
 import { setPressedState } from '../utils.js';
 
+// 搜尋與分類條件同時套用，回傳新陣列，不更動原始資料。
+export function filterNouns(nouns, filters) {
+  const keyword = filters.keyword.trim().toLocaleLowerCase('de');
+  return nouns.filter(noun => {
+    const matchesArticle = !filters.article || noun.article === filters.article;
+    const matchesTopic = !filters.topic || noun.topics.includes(filters.topic);
+    const matchesPluralEnding = !filters.pluralEnding || noun.pluralEnding === filters.pluralEnding;
+    const searchableText = [noun.word, noun.meaning, noun.plural, ...noun.topics]
+      .join(' ')
+      .toLocaleLowerCase('de');
+    return matchesArticle && matchesTopic && matchesPluralEnding && (!keyword || searchableText.includes(keyword));
+  });
+}
+
+// 以德文地區排序副本，保留 JSON 原本的排列。
+export function sortNounsAlphabetically(nouns) {
+  return [...nouns].sort((first, second) => first.word.localeCompare(second.word, 'de'));
+}
+
 // 名詞頁的載入、篩選與卡片呈現。
 export function initNouns(loadJson) {
 const nounGrid = document.querySelector('.noun-grid');
 const wordCount = document.querySelector('.word-count strong');
 const resultRange = document.querySelector('.result-range');
 const searchInput = document.querySelector('#word-search');
+const searchForm = document.querySelector('.search-form');
+const sortButton = document.querySelector('.sort-button');
 
 const state = {
   article: null,
@@ -16,21 +37,11 @@ const state = {
 };
 
 let allNouns = [];
+let sortAlphabetically = false;
 
 function getFilteredNouns() {
-  const keyword = state.keyword.trim().toLocaleLowerCase('de');
-
-  return allNouns.filter(noun => {
-    const matchesArticle = !state.article || noun.article === state.article;
-    const matchesTopic = !state.topic || noun.topics.includes(state.topic);
-    const matchesPluralEnding = !state.pluralEnding || noun.pluralEnding === state.pluralEnding;
-    const searchableText = [noun.word, noun.meaning, noun.plural]
-      .join(' ')
-      .toLocaleLowerCase('de');
-    const matchesKeyword = !keyword || searchableText.includes(keyword);
-
-    return matchesArticle && matchesTopic && matchesPluralEnding && matchesKeyword;
-  });
+  const filtered = filterNouns(allNouns, state);
+  return sortAlphabetically ? sortNounsAlphabetically(filtered) : filtered;
 }
 
 function updateResultCount(count) {
@@ -129,6 +140,21 @@ document.querySelector('.filter-panel').addEventListener('click', event => {
 
 searchInput.addEventListener('input', () => {
   state.keyword = searchInput.value;
+  renderCards(getFilteredNouns());
+});
+
+// 搜尋按鈕與 Enter 都會提交；輸入時仍維持即時搜尋。
+searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+  state.keyword = searchInput.value;
+  renderCards(getFilteredNouns());
+});
+
+sortButton.addEventListener('click', () => {
+  sortAlphabetically = !sortAlphabetically;
+  const label = sortAlphabetically ? '排序：字母順序' : '排序：原始順序';
+  sortButton.firstChild.textContent = label + ' ';
+  sortButton.setAttribute('aria-pressed', String(sortAlphabetically));
   renderCards(getFilteredNouns());
 });
 

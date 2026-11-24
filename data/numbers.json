@@ -1,0 +1,683 @@
+{
+  "categories": [
+    {
+      "id": "grundzahlen",
+      "title": "Grundzahlen",
+      "nameChinese": "基數",
+      "description": "0–20 的基本數字，以及常見的 100 和 1000。",
+      "items": [
+        {
+          "value": 0,
+          "german": "null",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 1,
+          "german": "eins",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 2,
+          "german": "zwei",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 3,
+          "german": "drei",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 4,
+          "german": "vier",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 5,
+          "german": "fünf",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 6,
+          "german": "sechs",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 7,
+          "german": "sieben",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 8,
+          "german": "acht",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 9,
+          "german": "neun",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 10,
+          "german": "zehn",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 11,
+          "german": "elf",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 12,
+          "german": "zwölf",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 13,
+          "german": "dreizehn",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 14,
+          "german": "vierzehn",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 15,
+          "german": "fünfzehn",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 16,
+          "german": "sechzehn",
+          "category": "grundzahlen",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sech",
+              "explanation": "sechs 在 sechzehn 中省略 s。"
+            }
+          ],
+          "explanation": "sechs 在 sechzehn 中省略 s。"
+        },
+        {
+          "value": 17,
+          "german": "siebzehn",
+          "category": "grundzahlen",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sieb",
+              "explanation": "sieben 在 siebzehn 中省略 en。"
+            }
+          ],
+          "explanation": "sieben 在 siebzehn 中省略 en。"
+        },
+        {
+          "value": 18,
+          "german": "achtzehn",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 19,
+          "german": "neunzehn",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 20,
+          "german": "zwanzig",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 100,
+          "german": "hundert",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": "也可說 einhundert。"
+        },
+        {
+          "value": 1000,
+          "german": "tausend",
+          "category": "grundzahlen",
+          "specialChanges": [],
+          "explanation": "也可說 eintausend。"
+        }
+      ]
+    },
+    {
+      "id": "zehnerzahlen",
+      "title": "Zehnerzahlen",
+      "nameChinese": "整十數",
+      "description": "30–90 的整十數。留意 dreißig、sechzig、siebzig 的拼字變化。",
+      "items": [
+        {
+          "value": 30,
+          "german": "dreißig",
+          "category": "zehnerzahlen",
+          "specialChanges": [
+            {
+              "start": 4,
+              "highlight": "ßig",
+              "explanation": "drei 變成 dreißig，以 ßig 結尾。"
+            }
+          ],
+          "explanation": "drei 變成 dreißig，以 ßig 結尾。"
+        },
+        {
+          "value": 40,
+          "german": "vierzig",
+          "category": "zehnerzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 50,
+          "german": "fünfzig",
+          "category": "zehnerzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 60,
+          "german": "sechzig",
+          "category": "zehnerzahlen",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sech",
+              "explanation": "sechs 在 sechzig 中省略 s。"
+            }
+          ],
+          "explanation": "sechs 在 sechzig 中省略 s。"
+        },
+        {
+          "value": 70,
+          "german": "siebzig",
+          "category": "zehnerzahlen",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sieb",
+              "explanation": "sieben 在 siebzig 中省略 en。"
+            }
+          ],
+          "explanation": "sieben 在 siebzig 中省略 en。"
+        },
+        {
+          "value": 80,
+          "german": "achtzig",
+          "category": "zehnerzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 90,
+          "german": "neunzig",
+          "category": "zehnerzahlen",
+          "specialChanges": [],
+          "explanation": ""
+        }
+      ]
+    },
+    {
+      "id": "zusammengesetzte_zahlen",
+      "title": "Zusammengesetzte Zahlen",
+      "nameChinese": "組合數字",
+      "description": "德文通常先說個位數，再接 und 和整十數，合寫成一個字。",
+      "items": [
+        {
+          "value": 21,
+          "german": "einundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "ein",
+              "explanation": "eins 在組合數字中通常改用 ein。"
+            }
+          ],
+          "explanation": "eins 在組合數字中通常改用 ein。"
+        },
+        {
+          "value": 22,
+          "german": "zweiundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 23,
+          "german": "dreiundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 24,
+          "german": "vierundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 25,
+          "german": "fünfundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 26,
+          "german": "sechsundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 27,
+          "german": "siebenundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 28,
+          "german": "achtundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 29,
+          "german": "neunundzwanzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": 31,
+          "german": "einunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "ein",
+              "explanation": "eins 在組合數字中通常改用 ein。"
+            },
+            {
+              "start": 10,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "eins 在組合數字中通常改用 ein。 dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 32,
+          "german": "zweiunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 11,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 33,
+          "german": "dreiunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 11,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 34,
+          "german": "vierunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 11,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 35,
+          "german": "fünfunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 11,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 36,
+          "german": "sechsunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 12,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 37,
+          "german": "siebenunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 13,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 38,
+          "german": "achtunddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 11,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 39,
+          "german": "neununddreißig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [
+            {
+              "start": 11,
+              "highlight": "ßig",
+              "explanation": "dreißig 以 ßig 結尾。"
+            }
+          ],
+          "explanation": "dreißig 以 ßig 結尾。"
+        },
+        {
+          "value": 46,
+          "german": "sechsundvierzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": "個位數 + und + 整十數。"
+        },
+        {
+          "value": 57,
+          "german": "siebenundfünfzig",
+          "category": "zusammengesetzte_zahlen",
+          "specialChanges": [],
+          "explanation": "個位數 + und + 整十數。"
+        }
+      ]
+    },
+    {
+      "id": "ordnungszahlen",
+      "title": "Ordnungszahlen",
+      "nameChinese": "序數",
+      "description": "此表列出常見的 -e 形式。一般 1–19 常用 -te，20 起常用 -ste；erste、dritte、siebte 有需要特別記憶的拼法。",
+      "items": [
+        {
+          "value": "1.",
+          "german": "erste",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": "1 的序數常見形式為 erste，不是 eins-te。"
+        },
+        {
+          "value": "2.",
+          "german": "zweite",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": "3.",
+          "german": "dritte",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": "dritte 是特殊形式，不寫成 dreite。"
+        },
+        {
+          "value": "4.",
+          "german": "vierte",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": "5.",
+          "german": "fünfte",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": "6.",
+          "german": "sechste",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": "7.",
+          "german": "siebte",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": "8.",
+          "german": "achte",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": "9.",
+          "german": "neunte",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        },
+        {
+          "value": "10.",
+          "german": "zehnte",
+          "category": "ordnungszahlen",
+          "specialChanges": [],
+          "explanation": ""
+        }
+      ]
+    },
+    {
+      "id": "besondere_schreibweisen",
+      "title": "Besondere Schreibweisen",
+      "nameChinese": "特殊拼字變化",
+      "description": "橘色只標出需要留意的字母或片段。",
+      "items": []
+    }
+  ],
+  "specialRules": [
+    {
+      "source": "sechs",
+      "forms": [
+        {
+          "value": 16,
+          "german": "sechzehn",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sech",
+              "explanation": "省略 s。"
+            }
+          ]
+        },
+        {
+          "value": 60,
+          "german": "sechzig",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sech",
+              "explanation": "省略 s。"
+            }
+          ]
+        }
+      ],
+      "explanation": "sechs 在 sechzehn、sechzig 中省略 s。"
+    },
+    {
+      "source": "sieben",
+      "forms": [
+        {
+          "value": 17,
+          "german": "siebzehn",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sieb",
+              "explanation": "省略 en。"
+            }
+          ]
+        },
+        {
+          "value": 70,
+          "german": "siebzig",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "sieb",
+              "explanation": "省略 en。"
+            }
+          ]
+        }
+      ],
+      "explanation": "sieben 在 siebzehn、siebzig 中省略 en。"
+    },
+    {
+      "source": "eins",
+      "forms": [
+        {
+          "value": 21,
+          "german": "einundzwanzig",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "ein",
+              "explanation": "組合數字中通常使用 ein。"
+            }
+          ]
+        },
+        {
+          "value": 31,
+          "german": "einunddreißig",
+          "specialChanges": [
+            {
+              "start": 0,
+              "highlight": "ein",
+              "explanation": "組合數字中通常使用 ein。"
+            }
+          ]
+        }
+      ],
+      "explanation": "eins 在組合數字中通常使用 ein。"
+    },
+    {
+      "source": "drei",
+      "forms": [
+        {
+          "value": 30,
+          "german": "dreißig",
+          "specialChanges": [
+            {
+              "start": 4,
+              "highlight": "ßig",
+              "explanation": "整十形式以 ßig 結尾。"
+            }
+          ]
+        },
+        {
+          "value": 31,
+          "german": "einunddreißig",
+          "specialChanges": [
+            {
+              "start": 10,
+              "highlight": "ßig",
+              "explanation": "整十形式保留在組合數字後段。"
+            }
+          ]
+        },
+        {
+          "value": 35,
+          "german": "fünfunddreißig",
+          "specialChanges": [
+            {
+              "start": 11,
+              "highlight": "ßig",
+              "explanation": "整十形式保留在組合數字後段。"
+            }
+          ]
+        }
+      ],
+      "explanation": "drei 的整十形式是 dreißig；組合時把個位數放前面，再接 und 和整十數。"
+    }
+  ]
+}

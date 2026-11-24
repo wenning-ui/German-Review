@@ -1,103 +1,189 @@
 import { validateVerbs } from '../data.js';
-import { setPressedState } from '../utils.js';
+import { createTextElement } from '../utils.js';
 
-// 動詞頁的載入、篩選、變位標示與卡片呈現。
+// 動詞卡片以變位為主；完整用法與例句放在原生 dialog 詳情視窗。
 export function initVerbs(loadJson) {
-const verbGrid = document.querySelector('.verb-grid');
-const verbFilters = document.querySelector('.verb-filter-groups');
-const verbCount = document.querySelector('.verb-count');
-const verbState = { type: null, valencyType: null, case: null, topic: null };
-let allVerbs = [];
-const verbPeople = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
+  const verbGrid = document.querySelector('.verb-grid');
+  const verbCount = document.querySelector('.verb-count');
+  const dialog = document.querySelector('.verb-dialog');
+  const dialogContent = dialog.querySelector('.verb-dialog-content');
+  const closeButton = dialog.querySelector('.verb-dialog-close');
+  const people = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
+  let activeCard = null;
 
-function renderVerbFilters() {
-  const groups = [
-    ['type', '動詞類型', [...new Set(allVerbs.map(verb => verb.type))]],
-    ['valencyType', '及物性', [...new Set(allVerbs.flatMap(verb => verb.valency.map(pattern => pattern.type)))].filter(Boolean)],
-    ['case', '受詞格', [...new Set(allVerbs.flatMap(verb => verb.valency.map(pattern => pattern.case).filter(Boolean).flatMap(value => value.split(' + '))))]],
-    ['topic', '主題', [...new Set(allVerbs.flatMap(verb => verb.topic))]]
-  ];
-  verbFilters.replaceChildren();
-  groups.forEach(([key, title, values]) => {
-    const group = document.createElement('section'); group.className = 'filter-group';
-    const heading = document.createElement('div'); heading.className = 'filter-title-row';
-    const label = document.createElement('span'); label.className = 'filter-hint'; label.textContent = title; heading.append(label);
-    const chips = document.createElement('div'); chips.className = 'chip-list';
-    values.forEach(value => {
-      const button = document.createElement('button'); button.type = 'button'; button.className = 'filter-chip';
-      button.dataset.verbFilter = key; button.dataset.value = value; button.setAttribute('aria-pressed', 'false'); button.textContent = value; chips.append(button);
-    });
-    group.append(heading, chips); verbFilters.append(group);
-  });
-}
-
-function filteredVerbs() {
-  return allVerbs.filter(verb =>
-    (!verbState.type || verb.type === verbState.type) &&
-    (!verbState.topic || verb.topic.includes(verbState.topic)) &&
-    (!verbState.valencyType || verb.valency.some(pattern => pattern.type === verbState.valencyType)) &&
-    (!verbState.case || verb.valency.some(pattern => (pattern.case || '').split(' + ').includes(verbState.case)))
-  );
-}
-
-function appendHighlighted(target, text, mark, mode) {
-  // 僅依 JSON 指定的片段或整個形式標色，不從拼字推測。
-  if (!mark) { target.textContent = text; return; }
-  const start = mode === 'whole' ? 0 : text.indexOf(mark);
-  if (start < 0) { target.textContent = text; return; }
-  target.append(document.createTextNode(text.slice(0, start)));
-  const highlight = document.createElement('span'); highlight.className = 'special-highlight'; highlight.textContent = text.slice(start, start + mark.length);
-  target.append(highlight, document.createTextNode(text.slice(start + mark.length)));
-}
-
-function renderVerbs() {
-  const list = filteredVerbs(); verbGrid.replaceChildren(); verbCount.textContent = String(list.length).padStart(2, '0');
-  if (!list.length) { const empty = document.createElement('p'); empty.className = 'empty-message'; empty.textContent = '找不到符合條件的動詞'; verbGrid.append(empty); return; }
-  list.forEach(verb => {
-    const card = document.createElement('article'); card.className = 'verb-card';
-    const meta = document.createElement('div'); meta.className = 'verb-meta';
-    [verb.type, verb.valency.map(pattern => [pattern.type, pattern.preposition, pattern.case].filter(Boolean).join(' + ')).join('／'), verb.topic.join('、')].filter(Boolean).forEach(text => { const tag = document.createElement('span'); tag.textContent = text; meta.append(tag); });
-    const title = document.createElement('h3'); title.className = 'verb-word'; title.lang = 'de'; title.textContent = verb.infinitive;
-    const meaning = document.createElement('p'); meaning.className = 'verb-meaning'; meaning.textContent = verb.meaning;
-    const table = document.createElement('div'); table.className = 'conjugation-grid';
-    verbPeople.forEach(person => {
-      const cell = document.createElement('div'); cell.className = 'conjugation-cell';
-      const label = document.createElement('span'); label.className = 'person-label'; label.textContent = person;
-      const form = document.createElement('strong'); form.lang = 'de';
-      const change = verb.specialChanges.find(item => item.person === person);
-      appendHighlighted(form, verb.conjugation[person], change && change.highlight, change && change.mode); cell.append(label, form); table.append(cell);
-    });
-    const notes = document.createElement('p'); notes.className = 'special-note';
-    const descriptions = [...new Set(verb.specialChanges.map(item => item.note).filter(Boolean))];
-    notes.textContent = descriptions.join('；') || '特殊變位：無';
-    const exampleBox = document.createElement('div'); exampleBox.className = 'verb-example';
-    verb.examples.forEach(example => { const sentence = document.createElement('p'); sentence.lang = 'de'; sentence.textContent = example.sentence; const translation = document.createElement('span'); translation.textContent = example.meaning; exampleBox.append(sentence, translation); });
-    card.append(meta, title, meaning, table, notes, exampleBox); verbGrid.append(card);
-  });
-}
-
-verbFilters.addEventListener('click', event => {
-  const button = event.target.closest('button[data-verb-filter]'); if (!button) return;
-  const key = button.dataset.verbFilter, value = button.dataset.value;
-  verbState[key] = verbState[key] === value ? null : value;
-  verbFilters.querySelectorAll('[data-verb-filter="' + key + '"]').forEach(option => {
-    const active = option.dataset.value === verbState[key]; setPressedState(option, active);
-  });
-  renderVerbs();
-});
-document.querySelector('.verb-clear').addEventListener('click', () => {
-  Object.keys(verbState).forEach(key => { verbState[key] = null; });
-  verbFilters.querySelectorAll('button').forEach(button => { button.classList.remove('is-active'); button.setAttribute('aria-pressed', 'false'); }); renderVerbs();
-});
-
-async function loadVerbs() {
-  try {
-    allVerbs = await loadJson('data/verbs.json', validateVerbs);
-    renderVerbFilters(); renderVerbs();
-  } catch (error) {
-    verbGrid.replaceChildren(); const message = document.createElement('p'); message.className = 'load-error'; message.textContent = '動詞資料載入失敗'; verbGrid.append(message); console.error('載入動詞資料失敗：', error);
+  function appendForm(form, text, change) {
+    if (!change || !change.highlight) {
+      form.textContent = text;
+      return;
+    }
+    const start = change.mode === 'whole' ? 0 : text.indexOf(change.highlight);
+    if (start < 0) {
+      form.textContent = text;
+      return;
+    }
+    form.append(document.createTextNode(text.slice(0, start)));
+    const marked = createTextElement('span', 'special-highlight', text.slice(start, start + change.highlight.length));
+    form.append(marked, document.createTextNode(text.slice(start + change.highlight.length)));
   }
-}
+
+  function createConjugationTable(verb) {
+    const table = document.createElement('table');
+    table.className = 'conjugation-table';
+    table.setAttribute('aria-label', `${verb.infinitive} 的現在式變位`);
+    const body = document.createElement('tbody');
+
+    people.forEach(person => {
+      const row = document.createElement('tr');
+      const personCell = createTextElement('th', 'person-label', person);
+      personCell.scope = 'row';
+      const formCell = document.createElement('td');
+      const form = createTextElement('strong', 'conjugated-form', '');
+      form.lang = 'de';
+      const change = verb.specialChanges.find(item => item.person === person);
+      appendForm(form, verb.conjugation[person], change);
+      formCell.append(form);
+      row.append(personCell, formCell);
+      body.append(row);
+    });
+
+    table.append(body);
+    return table;
+  }
+
+  function renderCard(verb) {
+    const meaningText = (verb.meanings || [verb.meaning]).join('；');
+    const card = document.createElement('article');
+    card.className = 'verb-card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-label', `${verb.infinitive}，${meaningText}；開啟詳細用法`);
+
+    const cardHeading = document.createElement('div');
+    cardHeading.className = 'verb-card-heading';
+    const word = createTextElement('h3', 'verb-word', verb.infinitive);
+    word.lang = 'de';
+    const meaning = createTextElement('p', 'verb-meaning', meaningText);
+    const type = createTextElement('span', `verb-type verb-type-${verb.type === 'regelmäßig' ? 'regular' : 'irregular'}`, verb.type);
+    cardHeading.append(word, type);
+
+    const conjugation = createConjugationTable(verb);
+    const hint = createTextElement('span', 'verb-card-hint', '點擊查看用法與例句 →');
+    card.append(cardHeading, meaning, conjugation, hint);
+    card.addEventListener('click', () => openDetails(verb, card));
+    card.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      openDetails(verb, card);
+    });
+    return card;
+  }
+
+  function addSectionHeading(parent, text) {
+    parent.append(createTextElement('h3', 'verb-detail-heading', text));
+  }
+
+  function renderDetails(verb) {
+    dialogContent.replaceChildren();
+    const meaningText = (verb.meanings || [verb.meaning]).join('；');
+
+    const header = document.createElement('header');
+    header.className = 'verb-detail-header';
+    header.append(createTextElement('p', 'section-kicker', 'VERB · DETAIL'));
+    const title = createTextElement('h2', 'verb-detail-title', verb.infinitive);
+    title.id = 'verb-dialog-title';
+    title.lang = 'de';
+    header.append(title, createTextElement('p', 'verb-detail-meaning', meaningText));
+    const type = createTextElement('span', `verb-type verb-type-${verb.type === 'regelmäßig' ? 'regular' : 'irregular'}`, verb.type);
+    header.append(type);
+    dialogContent.append(header);
+
+    const conjugationSection = document.createElement('section');
+    conjugationSection.className = 'verb-detail-section';
+    addSectionHeading(conjugationSection, '六種人稱變位 · Präsens');
+    conjugationSection.append(createConjugationTable(verb));
+    dialogContent.append(conjugationSection);
+
+    const noteSection = document.createElement('section');
+    noteSection.className = 'verb-detail-section';
+    addSectionHeading(noteSection, '特殊變位');
+    const notes = [...new Set(verb.specialChanges.map(change => change.note).filter(Boolean))];
+    noteSection.append(createTextElement('p', 'verb-special-note', notes.join('；') || '此動詞沒有特別標記的變位。'));
+    dialogContent.append(noteSection);
+
+    const valencySection = document.createElement('section');
+    valencySection.className = 'verb-detail-section';
+    addSectionHeading(valencySection, '用法與支配格 · Valency');
+    const valencyList = document.createElement('div');
+    valencyList.className = 'verb-valency-list';
+    verb.valency.forEach(pattern => {
+      const item = document.createElement('article');
+      item.className = 'verb-valency-item';
+      item.id = `valency-${pattern.id}`;
+      const usage = createTextElement('h4', 'valency-usage', pattern.usage);
+      usage.lang = 'de';
+      item.append(usage);
+      const labels = document.createElement('div');
+      labels.className = 'valency-labels';
+      labels.append(createTextElement('span', 'valency-label', pattern.type));
+      if (pattern.case) labels.append(createTextElement('span', 'valency-label', pattern.case));
+      if (pattern.preposition) labels.append(createTextElement('span', 'valency-label', `${pattern.preposition} + ${pattern.case || ''}`.trim()));
+      item.append(labels, createTextElement('p', 'valency-meaning', pattern.meaning));
+      if (pattern.grammarNote) item.append(createTextElement('p', 'grammar-note', pattern.grammarNote));
+      valencyList.append(item);
+    });
+    valencySection.append(valencyList);
+    dialogContent.append(valencySection);
+
+    const examplesSection = document.createElement('section');
+    examplesSection.className = 'verb-detail-section';
+    addSectionHeading(examplesSection, '情境例句');
+    const examplesList = document.createElement('div');
+    examplesList.className = 'verb-examples-list';
+    verb.examples.forEach((example, index) => {
+      const item = document.createElement('article');
+      item.className = 'verb-example-item';
+      item.append(createTextElement('p', 'example-context', example.context || `例句 ${index + 1}`));
+      const sentence = createTextElement('p', 'example-sentence', example.sentence);
+      sentence.lang = 'de';
+      item.append(sentence, createTextElement('p', 'example-translation', example.translation));
+      if (example.grammarNote) item.append(createTextElement('p', 'grammar-note', example.grammarNote));
+      const pattern = verb.valency.find(entry => entry.id === example.valencyId);
+      if (pattern) item.append(createTextElement('p', 'example-valency', `搭配：${pattern.usage}`));
+      examplesList.append(item);
+    });
+    examplesSection.append(examplesList);
+    dialogContent.append(examplesSection);
+  }
+
+  function openDetails(verb, card) {
+    activeCard = card;
+    renderDetails(verb);
+    dialog.showModal();
+    document.body.classList.add('verb-modal-open');
+    closeButton.focus();
+  }
+
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('verb-modal-open');
+    if (activeCard?.isConnected) activeCard.focus();
+    activeCard = null;
+  });
+
+  async function loadVerbs() {
+    try {
+      const verbs = await loadJson('data/verbs.json', validateVerbs);
+      verbCount.textContent = String(verbs.length).padStart(2, '0');
+      verbGrid.replaceChildren(...verbs.map(renderCard));
+    } catch (error) {
+      verbGrid.replaceChildren(createTextElement('p', 'load-error', '動詞資料載入失敗'));
+      console.error('載入動詞資料失敗：', error);
+    }
+  }
 
   loadVerbs();
 }

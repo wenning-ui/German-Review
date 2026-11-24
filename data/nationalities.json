@@ -1,0 +1,13 @@
+[
+  {"id":"deutsch","countryId":"deutschland","masculine":"Deutscher","feminine":"Deutsche","plural":"Deutsche","nameChinese":"德國人","exampleSentences":[{"sentence":"Er ist Deutscher.","translation":"他是德國人。"},{"sentence":"Sie ist Deutsche.","translation":"她是德國人。"}]},
+  {"id":"oesterreicher","countryId":"oesterreich","masculine":"Österreicher","feminine":"Österreicherin","plural":"Österreicher","nameChinese":"奧地利人","exampleSentences":[{"sentence":"Er ist Österreicher.","translation":"他是奧地利人。"}]},
+  {"id":"schweizer","countryId":"schweiz","masculine":"Schweizer","feminine":"Schweizerin","plural":"Schweizer","nameChinese":"瑞士人","exampleSentences":[{"sentence":"Sie ist Schweizerin.","translation":"她是瑞士人。"}]},
+  {"id":"amerikaner","countryId":"usa","masculine":"Amerikaner","feminine":"Amerikanerin","plural":"Amerikaner","nameChinese":"美國人","exampleSentences":[{"sentence":"Er ist Amerikaner.","translation":"他是美國人。"}]},
+  {"id":"japaner","countryId":"japan","masculine":"Japaner","feminine":"Japanerin","plural":"Japaner","nameChinese":"日本人","exampleSentences":[{"sentence":"Sie ist Japanerin.","translation":"她是日本人。"}]},
+  {"id":"franzose","countryId":"frankreich","masculine":"Franzose","feminine":"Französin","plural":"Franzosen","nameChinese":"法國人","exampleSentences":[{"sentence":"Er ist Franzose.","translation":"他是法國人。"}]},
+  {"id":"spanier","countryId":"spanien","masculine":"Spanier","feminine":"Spanierin","plural":"Spanier","nameChinese":"西班牙人","exampleSentences":[{"sentence":"Sie ist Spanierin.","translation":"她是西班牙人。"}]},
+  {"id":"taiwaner","countryId":"taiwan","masculine":"Taiwaner","feminine":"Taiwanerin","plural":"Taiwaner","nameChinese":"臺灣人","exampleSentences":[{"sentence":"Ich bin Taiwanerin.","translation":"我是臺灣人。"}]},
+  {"id":"chinese","countryId":"china","masculine":"Chinese","feminine":"Chinesin","plural":"Chinesen","nameChinese":"中國人","exampleSentences":[{"sentence":"Er ist Chinese.","translation":"他是中國人。"}]},
+  {"id":"tuerke","countryId":"tuerkei","masculine":"Türke","feminine":"Türkin","plural":"Türken","nameChinese":"土耳其人","exampleSentences":[{"sentence":"Sie ist Türkin.","translation":"她是土耳其人。"}]},
+  {"id":"niederlaender","countryId":"niederlande","masculine":"Niederländer","feminine":"Niederländerin","plural":"Niederländer","nameChinese":"荷蘭人","exampleSentences":[{"sentence":"Er ist Niederländer.","translation":"他是荷蘭人。"}]}
+]

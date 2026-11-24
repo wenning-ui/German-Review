@@ -1,0 +1,8 @@
+[
+  { "id": "berlin", "nameGerman": "Berlin", "nameChinese": "柏林", "ipa": "bɛʁˈliːn" },
+  { "id": "wien", "nameGerman": "Wien", "nameChinese": "維也納", "ipa": "viːn" },
+  { "id": "zuerich", "nameGerman": "Zürich", "nameChinese": "蘇黎世", "ipa": "ˈtsyːʁɪç" },
+  { "id": "paris", "nameGerman": "Paris", "nameChinese": "巴黎", "ipa": "paˈʁiːs" },
+  { "id": "tokio", "nameGerman": "Tokio", "nameChinese": "東京", "ipa": "ˈtoːkio" },
+  { "id": "taipeh", "nameGerman": "Taipeh", "nameChinese": "臺北", "ipa": "taɪˈpeː" }
+]

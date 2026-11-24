@@ -139,3 +139,37 @@
 @media (max-width: 380px) {
   .future-label { display: none; }
 }
+
+/* 手機選單展開時以頁首下拉方式呈現，桌面導覽保持原樣。 */
+@media (max-width: 840px) {
+  .site-header { position: relative; z-index: 10; }
+  .header-inner { position: relative; }
+  .main-nav { display: none; }
+  .menu-button { display: block; color: #52645a; }
+  .main-nav.is-open {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    height: auto;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+    background: var(--white);
+    box-shadow: 0 8px 18px rgba(32, 43, 39, .08);
+  }
+  .main-nav.is-open .nav-link {
+    min-height: 42px;
+    height: auto;
+    padding: 0 7px;
+  }
+  .main-nav.is-open .nav-link.is-current::after {
+    right: auto;
+    width: 34px;
+  }
+}

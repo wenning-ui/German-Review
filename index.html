@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/nouns.css">
   <link rel="stylesheet" href="css/verbs.css">
+  <link rel="stylesheet" href="css/countries.css">
+  <link rel="stylesheet" href="css/numbers.css">
 </head>
 <body>
   <header class="site-header">
@@ -22,13 +24,15 @@
           <span class="brand-caption">德文選修課複習系統</span>
         </span>
       </a>
-      <nav class="main-nav" aria-label="主導覽列">
-        <a href="#home" class="nav-link">首頁</a>
+      <nav id="site-navigation" class="main-nav" aria-label="主導覽列">
+        <a href="#top" class="nav-link">首頁</a>
         <a href="#nomen" class="nav-link is-current" aria-current="page">名詞 <span lang="de">Nomen</span></a>
         <a href="#verben" class="nav-link">動詞 <span lang="de">Verben</span></a>
+        <a href="#laender" class="nav-link">國家與語言 <span lang="de">Länder und Sprachen</span></a>
+        <a href="#zahlen" class="nav-link">數字 <span lang="de">Zahlen</span></a>
         <a href="#grammar" class="nav-link nav-link-future">其他文法單元 <span class="soon-label">即將加入</span></a>
       </nav>
-      <button class="menu-button" type="button" aria-label="開啟導覽選單">☰</button>
+      <button class="menu-button" type="button" aria-label="開啟導覽選單" aria-controls="site-navigation" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -90,35 +94,83 @@
           <span class="word-count"><strong>00</strong><span>個單字</span></span>
         </div>
 
-        <div class="search-form" role="search" aria-label="搜尋名詞">
+        <form class="search-form" role="search" aria-label="搜尋名詞">
           <label class="search-label" for="word-search">搜尋德文或中文關鍵字</label>
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="word-search" name="q" type="search" placeholder="試試 Apfel、蘋果或學校⋯⋯">
-          <button type="button" class="search-button">搜尋</button>
-        </div>
+          <button type="submit" class="search-button">搜尋</button>
+        </form>
 
         <div class="results-toolbar">
           <p>目前單字 <span class="result-range">00 — 00</span></p>
-          <button type="button" class="sort-button">排序：字母順序 <span aria-hidden="true">⌄</span></button>
+          <button type="button" class="sort-button" aria-pressed="false">排序：原始順序 <span aria-hidden="true">⌄</span></button>
         </div>
 
         <div class="noun-grid" aria-label="名詞顯示區域"></div>
-        <p class="static-note">單字資料由名詞資料庫載入；搜尋、分類與排序功能尚未啟用。</p>
+        <p class="static-note">單字資料由名詞資料庫載入；可用關鍵字與分類整理單字。</p>
       </section>
     </section>
 
-    <section id="verben" class="study-layout verb-layout" aria-label="德文動詞複習" hidden>
-      <aside class="filter-panel" aria-label="動詞篩選">
-        <div class="panel-heading"><div><p class="section-kicker">VERBEN FILTER</p><h2>動詞篩選</h2></div><span class="filter-icon" aria-hidden="true">⌕</span></div>
-        <div class="verb-filter-groups"></div>
-        <button type="button" class="verb-clear clear-filters">清除全部篩選</button>
-        <p class="panel-footnote"><span class="footnote-mark" aria-hidden="true">i</span>可同時選擇多種條件。</p>
-      </aside>
-      <section class="word-area" aria-labelledby="verbs-heading">
-        <div class="words-heading-row"><div><p class="section-kicker">VERBEN · WORTSCHATZ</p><h2 id="verbs-heading">動詞複習庫</h2><p class="words-subtitle">從原形、現在式與常見搭配開始記憶。</p></div><span class="word-count"><strong class="verb-count">00</strong><span>個動詞</span></span></div>
-        <div class="verb-grid" aria-label="動詞顯示區域"></div>
+    <section id="verben" class="verb-study-area" aria-label="德文動詞複習" hidden>
+      <div class="words-heading-row verb-heading-row">
+        <div><p class="section-kicker">VERBEN · PRÄSENS</p><h2 id="verbs-heading">動詞變位練習</h2><p class="words-subtitle">選擇動詞卡片，閱讀不同情境中的用法。</p></div>
+        <span class="word-count"><strong class="verb-count">00</strong><span>個動詞</span></span>
+      </div>
+      <div class="verb-grid" aria-label="動詞卡片"></div>
+    </section>
+
+    <section id="laender" class="country-study-area" aria-label="國家與語言複習" hidden>
+      <div class="words-heading-row country-heading-row">
+        <div>
+          <p class="section-kicker">LÄNDER · SPRACHEN</p>
+          <h2 id="countries-heading">國家與語言</h2>
+          <p class="words-subtitle">認識國名、語言、國籍稱呼，以及國家搭配的介系詞。</p>
+        </div>
+        <span class="word-count"><strong class="country-count">00</strong><span>個國家</span></span>
+      </div>
+
+      <nav class="country-tabs" role="tablist" aria-label="國家與語言子區域">
+        <button type="button" role="tab" class="country-tab is-active" data-country-tab="languages" aria-controls="country-panel-languages" aria-selected="true">Sprachen <span>語言</span></button>
+        <button type="button" role="tab" class="country-tab" data-country-tab="countries" aria-controls="country-panel-countries" aria-selected="false">Länder <span>國家</span></button>
+        <button type="button" role="tab" class="country-tab" data-country-tab="cities" aria-controls="country-panel-cities" aria-selected="false">Städte <span>城市</span></button>
+      </nav>
+
+      <section id="country-panel-languages" class="country-panel" role="tabpanel" data-country-panel="languages" aria-label="語言名稱">
+        <div class="language-list"></div>
+      </section>
+      <section id="country-panel-countries" class="country-panel" role="tabpanel" data-country-panel="countries" aria-label="國家名稱" hidden>
+        <div class="article-country-block"><h3>帶冠詞的國家</h3><div class="article-country-list"></div><article class="grammar-note-card"><h3>von + Dativ：複數國名</h3><p>複數國名（如 die USA、die Niederlande）在 Dativ 使用 <b>den</b>；部分國名詞尾加 <b>-n</b>：von den USA、von den Niederlanden。</p></article></div>
+        <div class="country-table-grid"></div>
+      </section>
+      <section id="country-panel-cities" class="country-panel" role="tabpanel" data-country-panel="cities" aria-label="城市名稱" hidden>
+        <div class="city-list"></div>
       </section>
     </section>
+
+    <section id="zahlen" class="numbers-study-area" aria-label="德文數字複習" hidden>
+      <div class="words-heading-row numbers-heading-row">
+        <div>
+          <p class="section-kicker">ZAHLEN · ZAHLWÖRTER</p>
+          <h2 id="numbers-heading">德文數字</h2>
+          <p class="words-subtitle">對照數字與德文拼法，留意組合規則和特殊變化。</p>
+        </div>
+      </div>
+      <div class="numbers-sections" aria-live="polite"></div>
+      <section class="number-converter" aria-labelledby="number-converter-title">
+        <div><h3 id="number-converter-title">數字拼寫轉換器</h3><p>輸入 0–9999，查看德文拼法並聆聽發音。</p></div>
+        <label for="number-input">阿拉伯數字</label>
+        <div class="number-input-row"><input id="number-input" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="例如 2026"><button class="number-speak" type="button" aria-label="播放德文發音">🔊 發音</button></div>
+        <p class="number-converter-error" aria-live="polite" hidden></p>
+        <output class="number-converter-result" for="number-input" lang="de" aria-live="polite">輸入數字開始</output>
+      </section>
+    </section>
+
+    <dialog class="verb-dialog" aria-labelledby="verb-dialog-title">
+      <div class="verb-dialog-panel">
+        <button class="verb-dialog-close" type="button" aria-label="關閉動詞詳細資料">×</button>
+        <div class="verb-dialog-content"></div>
+      </div>
+    </dialog>
 
     <section id="grammar" class="future-section" aria-label="未來文法單元">
       <span class="future-icon" aria-hidden="true">＋</span>

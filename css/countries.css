@@ -1,0 +1,262 @@
+/* 國家與語言區塊採用獨立卡片與句型分頁。 */
+.country-study-area {
+  margin: 24px 0 32px;
+}
+
+.country-study-area[hidden],
+.country-panel[hidden] {
+  display: none;
+}
+
+.country-heading-row {
+  margin-bottom: 18px;
+}
+
+.country-tabs {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #e5eae5;
+}
+
+.country-tab {
+  min-height: 38px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e5eae5;
+  border-radius: 7px;
+  background: #fff;
+  color: #65746a;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.country-tab span {
+  color: #9aa39c;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.country-tab:hover,
+.country-tab.is-active {
+  border-color: #9ab4a1;
+  background: #edf3ee;
+  color: var(--green-dark);
+}
+
+.country-tab:focus-visible {
+  outline: 3px solid rgba(67, 123, 94, .28);
+  outline-offset: 2px;
+}
+
+.country-card-grid,
+.language-card-grid,
+.nationality-card-grid,
+.preposition-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.country-card,
+.language-card,
+.nationality-card,
+.preposition-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e5eae5;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.country-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.country-name,
+.language-name,
+.nationality-country,
+.preposition-title {
+  margin: 0;
+  color: #2d4637;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.country-name-chinese,
+.language-name-chinese,
+.preposition-name-chinese {
+  color: #88938b;
+  font-size: 10px;
+}
+
+.country-languages {
+  margin: 7px 0 11px;
+  color: #66766b;
+  font-size: 10px;
+}
+
+.country-field-label {
+  margin-right: 8px;
+  color: #a0aaa2;
+  font-size: 9px;
+}
+
+.country-preposition-forms,
+.nationality-forms {
+  margin: 0;
+  padding: 7px 0;
+  border-top: 1px solid #eff2ef;
+  border-bottom: 1px solid #eff2ef;
+}
+
+.country-form-row,
+.nationality-form-row {
+  padding: 4px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.country-form-label {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #9aa39c;
+  font-size: 9px;
+}
+
+.country-form-value,
+.nationality-form-value {
+  margin: 0;
+  color: #52675a;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.country-example-list {
+  margin-top: 9px;
+  display: grid;
+  gap: 7px;
+}
+
+.country-example {
+  padding-left: 9px;
+  border-left: 2px solid #e4ece5;
+}
+
+.country-example-sentence {
+  margin: 0 0 2px;
+  color: #46584b;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.country-example-translation {
+  margin: 0;
+  color: #929b94;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.language-card .country-example-list,
+.preposition-card .country-example-list,
+.nationality-card .country-example-list {
+  margin-top: 12px;
+}
+
+.language-card .language-name-chinese {
+  margin: 3px 0 0;
+}
+
+.nationality-country {
+  margin-bottom: 11px;
+  font-size: 15px;
+}
+
+.preposition-title {
+  font-size: 16px;
+}
+
+.preposition-name-chinese {
+  margin: 4px 0 9px;
+}
+
+.preposition-explanation {
+  margin: 0;
+  color: #707d74;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+@media (max-width: 680px) {
+  .country-study-area {
+    margin-top: 17px;
+  }
+  .country-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .country-tab {
+    justify-content: center;
+    padding: 0 7px;
+  }
+  .country-card-grid,
+  .language-card-grid,
+  .nationality-card-grid,
+  .preposition-card-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .country-card,
+  .language-card,
+  .nationality-card,
+  .preposition-card {
+    padding: 14px;
+  }
+}
+/* 國家、語言與城市改用便於掃讀的筆記速記排版。 */
+.language-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.language-group, .article-country-block, .country-ending-group, .city-note { padding: 16px; border: 1px solid var(--line, #e5e7e4); border-radius: 14px; background: #fff; }
+.language-group-title, .country-ending-title { margin: 0 0 10px; font-size: 0.92rem; }
+.language-group-isch .language-group-title { color: #9b7610; }
+.language-group-special .language-group-title { color: #a84c71; }
+.language-group-none .language-group-title { color: #667085; }
+.language-group ul, .country-ending-group ul { margin: 0; padding: 0; list-style: none; }
+.language-group li, .country-ending-group li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 9px; padding: 7px 0; border-bottom: 1px solid #f0f1ef; }
+.language-word, .country-german-name { font-weight: 700; }
+.language-meaning, .country-name-chinese { color: #5f6670; font-size: 0.9rem; }
+.language-country, .language-ipa { color: #969ba3; font-size: 0.78rem; }
+.language-group-isch .language-highlight { background: #fff0b7; }
+.language-group-special .language-highlight { background: #f9dce8; }
+.language-group-none .language-highlight { background: #e9edf0; }
+.language-highlight { padding: 0 2px; border-radius: 3px; color: inherit; }
+.article-country-block { margin-bottom: 16px; }
+.article-country-block > h3, .grammar-note-card h3 { margin: 0 0 10px; font-size: 1rem; }
+.article-country-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.article-country-gender { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.article-country-label { min-width: 2.5em; color: #777e87; font-size: 0.82rem; }
+.article-country-item { padding: 6px 10px; border-radius: 8px; background: #f3f5f3; font-size: 0.9rem; }
+.grammar-note-card { margin-top: 14px; padding: 12px 14px; border-left: 3px solid #d8a83e; background: #fffaf0; }
+.grammar-note-card p { margin: 0; color: #555b63; font-size: 0.9rem; line-height: 1.6; }
+.country-table-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.country-ending-group li { justify-content: space-between; }
+.city-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.city-note { display: flex; align-items: baseline; gap: 8px; padding: 12px 14px; }
+.city-name { font-size: 1rem; }
+.city-name-chinese, .city-ipa { color: #858b94; font-size: 0.85rem; }
+@media (max-width: 760px) {
+  .language-list, .country-table-grid, .city-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .language-list, .country-table-grid, .city-list { grid-template-columns: 1fr; }
+}
