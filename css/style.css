@@ -16,7 +16,6 @@
 .notes-file-name, .notes-help, .notes-status { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 .notes-preview { max-height: 520px; margin-top: 14px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; background: #f3f5f3; }
 .notes-preview img { display: block; max-width: 100%; max-height: 500px; margin: 0 auto; object-fit: contain; }
-.notes-preview iframe { display: block; width: 100%; height: 500px; border: 0; }
 .notes-primary, .notes-secondary { min-height: 39px; padding: 0 15px; border: 1px solid var(--green); border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 700; }
 .notes-primary { background: var(--green); color: #fff; }
 .notes-primary:hover { background: var(--green-dark); }
@@ -33,39 +32,17 @@
 .notes-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 17px; }
 .notes-empty { margin: 0; padding: 22px; border: 1px dashed #d8e2da; border-radius: 9px; color: var(--muted); font-size: 12px; text-align: center; }
 .notes-status { color: var(--green); }
-.ocr-controls { margin-top: 18px; padding-top: 16px; border-top: 1px solid #edf0ed; }
-.ocr-status { margin: 9px 0 0; color: var(--green); font-size: 11px; line-height: 1.7; }
-.ocr-controls > label { display: block; margin: 14px 0 6px; color: #637168; font-size: 11px; font-weight: 600; }
-.ocr-controls button { margin-top: 10px; }
-.ocr-controls button:disabled { opacity: .48; cursor: not-allowed; }
-.ocr-text { width: 100%; min-height: 170px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; line-height: 1.7; resize: vertical; }
-.ocr-text:disabled { background: #f5f7f5; }
-.ocr-adjustments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 15px 0; }
-.ocr-adjustments label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; color: #637168; font-size: 11px; font-weight: 600; }
-.ocr-adjustments output { color: var(--green); font-variant-numeric: tabular-nums; }
-.ocr-adjustments input { grid-column: 1 / -1; width: 100%; accent-color: var(--green); }
-.ocr-processed-preview { margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #f7f9f7; }
-.ocr-processed-preview p { margin: 0 0 8px; color: var(--muted); font-size: 10px; }
-.ocr-processed-preview canvas { display: block; max-width: 100%; max-height: 420px; margin: 0 auto; object-fit: contain; }
-#ocr-progress { display: block; width: 100%; height: 9px; margin: 13px 0 0; accent-color: var(--green); }
-.ocr-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 15px 0; }
-.ocr-result-card { min-width: 0; padding: 12px; border: 1px solid #e7ece8; border-radius: 9px; background: #fbfcfb; }
-.ocr-result-card.is-selected { border-color: #79a188; box-shadow: 0 0 0 2px rgba(49, 92, 75, .09); }
-.ocr-result-heading h3 { margin: 0; color: var(--green-dark); font-size: 12px; }
-.ocr-result-card > p { min-height: 16px; margin: 5px 0 8px; color: var(--muted); font-size: 9px; }
-.ocr-candidate-text { width: 100%; min-height: 130px; padding: 9px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); font: inherit; font-size: 11px; line-height: 1.6; resize: vertical; }
-.ocr-result-card button { margin-top: 8px; }
+#gemini-progress { display: block; width: 100%; height: 9px; margin: 13px 0 0; accent-color: var(--green); }
+.gemini-status { margin: 9px 0 0; color: var(--green); font-size: 11px; line-height: 1.7; }
 @media (max-width: 680px) {
   .notes-page { padding-top: 23px; }
   .notes-panel { padding: 18px 15px; }
   .note-fields { grid-template-columns: 1fr; }
   .notes-actions { flex-direction: column-reverse; }
   .notes-actions button { width: 100%; }
-  .notes-preview iframe { height: 380px; }
-  .ocr-adjustments, .ocr-results { grid-template-columns: 1fr; }
 }
 
-/* OCR 結構化草稿的分類、欄位與待補狀態。 */
+/* 結構化名詞草稿的欄位、AI 標記與待補狀態。 */
 .structured-note-card { border-color: #dce7df; background: #f9fbf9; }
 .structured-card-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .structured-card-heading h3 { margin: 0; color: var(--green-dark); font-size: 14px; }

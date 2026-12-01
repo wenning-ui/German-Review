@@ -9,8 +9,21 @@ const readJson = async path => JSON.parse(await readFile(new URL(path, import.me
 
 test('名詞資料符合欄位規範且資料筆數保留', async () => {
   const nouns = await readJson('../data/nouns.json');
-  assert.equal(nouns.length, 9);
+  assert.equal(nouns.length, 11);
   assert.deepEqual(validateNouns(nouns), []);
+});
+
+test('topics 允許空陣列或非空字串陣列，不接受 null', () => {
+  const noun = {
+    id: 'noun-010', word: 'Tisch', article: 'der', plural: 'Tische',
+    pluralEnding: '-e', meaning: '桌子', topics: ['家具'],
+    autoFilled: { word: false, article: false, plural: true, pluralEnding: false, meaning: false, topics: true },
+  };
+  assert.deepEqual(validateNouns([noun]), []);
+  assert.deepEqual(validateNouns([{ ...noun, topics: [] }]), []);
+  assert.deepEqual(validateNouns([{ ...noun, topics: ['家具', '居家'] }]), []);
+  assert.ok(validateNouns([{ ...noun, topics: null }]).some(error => error.includes('topics')));
+  assert.ok(validateNouns([{ ...noun, autoFilled: { plural: 'yes' } }]).some(error => error.includes('autoFilled')));
 });
 
 test('動詞資料保留十七筆並具備完整變位與搭配', async () => {
@@ -36,14 +49,14 @@ test('名詞關鍵字搜尋會查主題，並可與其他篩選組合', async ()
   assert.deepEqual(byTopic.map(noun => noun.word), ['Lehrer', 'Tisch', 'Schule', 'Buch']);
   const combined = filterNouns(nouns, { article: 'die', topic: '學校', pluralEnding: '-n', keyword: '' });
   assert.deepEqual(combined.map(noun => noun.word), ['Schule']);
-  assert.equal(filterNouns(nouns, { article: null, topic: null, pluralEnding: null, keyword: '' }).length, 9);
+  assert.equal(filterNouns(nouns, { article: null, topic: null, pluralEnding: null, keyword: '' }).length, 11);
 });
 
 test('德文排序回傳排序副本且不更動原始順序', async () => {
   const nouns = await readJson('../data/nouns.json');
   const originalOrder = nouns.map(noun => noun.word);
   const sorted = sortNounsAlphabetically(nouns);
-  assert.deepEqual(sorted.map(noun => noun.word), ['Apfel', 'Banane', 'Brot', 'Buch', 'Frau', 'Kind', 'Lehrer', 'Schule', 'Tisch']);
+  assert.deepEqual(sorted.map(noun => noun.word), ['Apfel', 'Banane', 'Brot', 'Buch', 'Frau', 'Herr', 'Kind', 'Lehrer', 'Person', 'Schule', 'Tisch']);
   assert.deepEqual(nouns.map(noun => noun.word), originalOrder);
 });
 

@@ -116,5 +116,63 @@
     "example": "Das Buch ist interessant.",
     "exampleMeaning": "這本書很有趣。",
     "pluralEnding": "¨er"
+  },
+  {
+    "word": "Person",
+    "article": "die",
+    "plural": "Personen",
+    "pluralEnding": "-en",
+    "meaning": "人",
+    "topics": [
+      "人物"
+    ],
+    "autoFilled": {
+      "word": false,
+      "article": true,
+      "plural": true,
+      "pluralEnding": false,
+      "meaning": false,
+      "topics": false
+    },
+    "id": "noun-010"
+  },
+  {
+    "word": "Herr",
+    "article": "der",
+    "plural": "Herren",
+    "pluralEnding": "-en",
+    "meaning": "先生",
+    "topics": [
+      "人物"
+    ],
+    "autoFilled": {
+      "word": false,
+      "article": true,
+      "plural": true,
+      "pluralEnding": false,
+      "meaning": false,
+      "topics": false
+    },
+    "id": "noun-011"
+  },
+  {
+    "word": "kurs",
+    "article": "der",
+    "plural": "kurse",
+    "pluralEnding": "-e",
+    "meaning": "課程",
+    "topics": [
+      "教室",
+      "第一課"
+    ],
+    "autoFilled": {
+      "word": false,
+      "article": false,
+      "plural": false,
+      "pluralEnding": false,
+      "meaning": false,
+      "topics": false
+    },
+    "id": "noun-012"
   }
 ]

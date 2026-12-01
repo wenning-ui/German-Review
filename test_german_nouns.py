@@ -8,29 +8,30 @@ from typing import Literal
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from pydantic import BaseModel, RootModel, field_validator
+from pydantic import BaseModel, RootModel
+
+
+class AutoFilledFields(BaseModel):
+    """記錄辨識結果中由模型推測或補充的欄位。"""
+
+    word: bool = False
+    article: bool = False
+    plural: bool = False
+    pluralEnding: bool = False
+    meaning: bool = False
+    topics: bool = False
 
 
 class GermanNoun(BaseModel):
-    """每個名詞都必須符合的欄位結構。"""
+    """只包含名詞辨識及審閱需要的欄位。"""
 
-    id: str
     word: str
     article: Literal["der", "die", "das"]
     plural: str
+    pluralEnding: str
     meaning: str
     topics: list[str]
-    example: str
-    exampleMeaning: str
-    pluralEnding: str
-
-    @field_validator("pluralEnding")
-    @classmethod
-    def validate_plural_ending(cls, value: str) -> str:
-        allowed = {"¨", "-", "-e", "-en", "-er", "-s", "¨-e"}
-        if value not in allowed:
-            raise ValueError(f"不支援的複數詞尾標記：{value}")
-        return value
+    autoFilled: AutoFilledFields
 
 
 class GermanNounArray(RootModel[list[GermanNoun]]):
@@ -49,18 +50,17 @@ def main() -> None:
         raise SystemExit("請在 .env 設定 GEMINI_API_KEY 或 GOOGLE_API_KEY")
 
     prompt = """
-請完整辨識圖片中的所有手寫德文名詞，每個名詞輸出一個物件。
-若筆記只寫單字與中文，請自動補齊正確定冠詞、複數形、複數詞尾變化、
-適合的主題標籤、自然的德文例句，以及繁體中文例句翻譯。
-保留德文變音符號 ä、ö、ü、ß，且德文名詞首字母大寫。
-article 只能是 der、die、das。pluralEnding 只能從以下選擇：
-¨、-、-e、-en、-er、-s、¨-e。id 依辨識順序編號為 noun-001、noun-002，依此類推。
+只辨識圖片中的德文名詞，不要輸出其他詞類或例句。
+筆記縮寫 r.、e.、s. 分別代表 der、die、das。複數常記成字尾，請將字尾接回單數形成 plural；
+例如「r. Tisch, -e 桌子」應輸出 Tisch、der、Tische、-e、桌子。
+保留變音符號。不可憑空補造筆記沒有依據的資訊；不確定欄位留空。
+autoFilled 必須逐欄標記 word、article、plural、pluralEnding、meaning、topics 是否為推測或補充。
 只輸出符合結構的 JSON Array，不要加入 Markdown 或其他文字。
 """.strip()
 
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=[
             types.Part.from_bytes(
                 data=image_path.read_bytes(),
@@ -77,11 +77,6 @@ article 只能是 der、die、das。pluralEnding 只能從以下選擇：
     # 先用 json.loads 解析，再以 Pydantic 確認陣列及欄位限制。
     parsed = json.loads(response.text)
     nouns = GermanNounArray.model_validate(parsed).root
-    for index, noun in enumerate(nouns, start=1):
-        expected_id = f"noun-{index:03d}"
-        if noun.id != expected_id:
-            raise ValueError(f"id 順序錯誤：預期 {expected_id}，收到 {noun.id}")
-
     print(json.dumps([noun.model_dump() for noun in nouns], ensure_ascii=False, indent=2))
 
 

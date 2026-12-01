@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import time
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -31,22 +31,37 @@ load_dotenv(BASE_DIR / ".env")
 app = FastAPI(title="德文名詞筆記匯入")
 
 
+class AutoFilledFields(BaseModel):
+    """逐欄位標記模型推測或補齊的內容。"""
+
+    word: bool = False
+    article: bool = False
+    plural: bool = False
+    pluralEnding: bool = False
+    meaning: bool = False
+    topics: bool = False
+
+
 class NoteFields(BaseModel):
-    """不含資料庫 id 的名詞欄位。"""
+    """Gemini 名詞辨識結果，不含資料庫 id 與例句。"""
 
     word: str
     article: str
     plural: str
+    pluralEnding: str
     meaning: str
     topics: List[str] = Field(default_factory=list)
-    example: str
-    exampleMeaning: str
-    pluralEnding: str
 
 
 class ParsedNote(NoteFields):
-    # 前端可依此標記模型推測補齊的資料。
-    autoFilled: bool = False
+    autoFilled: AutoFilledFields = Field(default_factory=AutoFilledFields)
+
+
+class CommitNote(ParsedNote):
+    """接受新名詞不含例句，同時容納舊格式仍有的例句欄位。"""
+
+    example: Optional[str] = None
+    exampleMeaning: Optional[str] = None
 
 
 class NoteList(BaseModel):
@@ -143,12 +158,21 @@ async def parse_notes(image: UploadFile = File(...)):
             {topic for noun in read_nouns() for topic in noun.get("topics", [])}
         )
         prompt = (
-            "請辨識圖片中的手寫德文名詞，逐項輸出名詞資料。保留德文變音符號（ä, ö, ü, ß），"
-            "德文名詞首字母大寫，meaning 與 exampleMeaning 使用繁體中文。"
-            f"topics 優先從現有分類選擇：{json.dumps(existing_topics, ensure_ascii=False)}。"
-            "圖片未提供複數或例句時，才可合理補齊；autoFilled 必須設為 true，"
-            "並在 plural 或 example 欄位有模型補齊時標示 true。未補齊則為 false。"
-            "article 使用 der、die 或 das；pluralEnding 填寫常見複數詞尾或變化標記。"
+            "只辨識圖片中的德文名詞，不要辨識、輸出或分類動詞、文法、例句等其他詞類。"
+            "逐項輸出 word、article、plural、pluralEnding、meaning、topics、autoFilled。"
+            "保留德文變音符號（ä, ö, ü, ß），名詞首字母大寫，meaning 使用繁體中文。"
+            "筆記縮寫 r. 代表 der、e. 代表 die、s. 代表 das。"
+            "複數通常只記字尾；請把字尾接到單數詞並依德文拼字規則產生完整 plural。"
+            "pluralEnding 使用標準標記：-、-e、-n、-en、-er、-s、¨、¨e 或 ¨er；"
+            "若複數不變使用 -。"
+            "例如『r. Tisch, -e 桌子』應為 word=Tisch、article=der、plural=Tische、"
+            "pluralEnding=-e、meaning=桌子。不要憑空補造筆記中沒有依據的單字或意思；"
+            "無法可靠辨識的字串請留空，交由使用者確認。"
+            f"topics 優先從現有分類選擇：{json.dumps(existing_topics, ensure_ascii=False)}；"
+            "只有能合理判斷主題時才填入一個或多個字串，無法合理判斷時回傳空陣列 []，不要猜測。"
+            "autoFilled 必須是物件，包含 word、article、plural、pluralEnding、meaning、topics 六個布林欄位。"
+            "當欄位是從筆記明確讀到或 topics 因無合理判斷而留空時標 false；由縮寫解讀、字尾組合、拼字推導或分類推測時標 true。"
+            "由已明確提供的詞與複數字尾組合出的 plural 也標 true；不要輸出 example 或 exampleMeaning。"
         )
         mime_type = image.content_type or "image/jpeg"
         response, used_model = generate_notes_with_fallback(
@@ -176,7 +200,7 @@ async def parse_notes(image: UploadFile = File(...)):
 
 
 @app.post("/api/notes/commit")
-def commit_notes(notes: List[ParsedNote]):
+def commit_notes(notes: List[CommitNote]):
     """去除重複名詞、產生新 id，備份後以原子方式寫入。"""
     nouns = read_nouns()
     existing_keys = {
@@ -192,7 +216,8 @@ def commit_notes(notes: List[ParsedNote]):
     )
     additions = []
     for note in notes:
-        entry = note.model_dump(exclude={"autoFilled"})
+        # 保留逐欄位 AI 標記，讓已寫入的名詞仍可追溯推測來源。
+        entry = note.model_dump(exclude_none=True)
         key = (entry["word"].lower(), entry["article"])
         if key in existing_keys:
             continue

@@ -1,4 +1,9 @@
 // 集中處理 JSON 載入與兩種資料的基本欄位檢查。
+// 保留 nouns.json 與 Gemini 使用的 umlaut 縮寫，供舊資料及辨識結果相容。
+export const PLURAL_ENDINGS = ['-', '-e', '-n', '-en', '-er', '-s', '¨', '¨e', '¨er'];
+// 舊版程式允許的描述值保留於驗證中，但不再出現在手動選單。
+const LEGACY_PLURAL_ENDINGS = ['-e + Umlaut', '-er + Umlaut', 'Umlaut', '不規則'];
+
 export async function loadJson(path, validator) {
   const response = await fetch(path);
   if (!response.ok) throw new Error('HTTP ' + response.status + '：' + path);
@@ -11,13 +16,27 @@ export async function loadJson(path, validator) {
 export function validateNouns(items) {
   if (!Array.isArray(items)) return ['名詞資料必須是 JSON 陣列。'];
   const errors = [];
-  const fields = ['id', 'word', 'article', 'plural', 'meaning', 'example', 'exampleMeaning', 'pluralEnding'];
+  const fields = ['id', 'word', 'article', 'plural', 'meaning', 'pluralEnding'];
   items.forEach((item, index) => {
     const label = `名詞第 ${index + 1} 筆`;
     if (!item || typeof item !== 'object' || Array.isArray(item)) { errors.push(label + '必須是物件。'); return; }
     fields.forEach(field => { if (typeof item[field] !== 'string' || !item[field].trim()) errors.push(`${label}缺少 ${field}。`); });
+    ['example', 'exampleMeaning'].forEach(field => {
+      if (item[field] !== undefined && typeof item[field] !== 'string') errors.push(`${label}的 ${field} 必須是文字。`);
+    });
+    if (item.autoFilled !== undefined && (!item.autoFilled || typeof item.autoFilled !== 'object' || Array.isArray(item.autoFilled) ||
+      Object.values(item.autoFilled).some(value => typeof value !== 'boolean'))) {
+      errors.push(`${label}的 autoFilled 必須是逐欄位布林值物件。`);
+    }
     if (!['der', 'die', 'das'].includes(item.article)) errors.push(label + '的 article 不正確。');
-    if (!Array.isArray(item.topics) || item.topics.length === 0) errors.push(label + '的 topics 必須是非空陣列。');
+    if (!PLURAL_ENDINGS.includes(item.pluralEnding) && !LEGACY_PLURAL_ENDINGS.includes(item.pluralEnding)) {
+      errors.push(`${label}的 pluralEnding 不在允許選項中。`);
+    }
+    if (!Array.isArray(item.topics) || item.topics.some(topic => typeof topic !== 'string' || !topic.trim())) {
+      errors.push(label + '的 topics 必須是字串陣列（可為空）。');
+    } else if (new Set(item.topics.map(topic => topic.trim())).size !== item.topics.length) {
+      errors.push(label + '的 topics 不可重複。');
+    }
   });
   return errors;
 }

@@ -102,16 +102,23 @@ function renderCards(list) {
     plural.append(pluralEnding);
     details.append(pluralLabel, plural);
 
-    const example = document.createElement('div');
-    example.className = 'noun-example';
-    const exampleText = document.createElement('p');
-    exampleText.lang = 'de';
-    exampleText.textContent = noun.example;
-    const exampleMeaning = document.createElement('span');
-    exampleMeaning.textContent = noun.exampleMeaning;
-    example.append(exampleText, exampleMeaning);
-
-    card.append(cardTop, wordHeading, meaning, details, example);
+    card.append(cardTop, wordHeading, meaning, details);
+    if (noun.example || noun.exampleMeaning) {
+      const example = document.createElement('div');
+      example.className = 'noun-example';
+      if (noun.example) {
+        const exampleText = document.createElement('p');
+        exampleText.lang = 'de';
+        exampleText.textContent = noun.example;
+        example.append(exampleText);
+      }
+      if (noun.exampleMeaning) {
+        const exampleMeaning = document.createElement('span');
+        exampleMeaning.textContent = noun.exampleMeaning;
+        example.append(exampleMeaning);
+      }
+      card.append(example);
+    }
     nounGrid.append(card);
   });
 
