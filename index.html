@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/verbs.css">
   <link rel="stylesheet" href="css/countries.css">
   <link rel="stylesheet" href="css/numbers.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
@@ -30,6 +31,7 @@
         <a href="#verben" class="nav-link">動詞 <span lang="de">Verben</span></a>
         <a href="#laender" class="nav-link">國家與語言 <span lang="de">Länder und Sprachen</span></a>
         <a href="#zahlen" class="nav-link">數字 <span lang="de">Zahlen</span></a>
+        <a href="#notizen" class="nav-link">筆記匯入 <span lang="de">Notizen</span></a>
         <a href="#grammar" class="nav-link nav-link-future">其他文法單元 <span class="soon-label">即將加入</span></a>
       </nav>
       <button class="menu-button" type="button" aria-label="開啟導覽選單" aria-controls="site-navigation" aria-expanded="false">☰</button>
@@ -162,6 +164,52 @@
         <div class="number-input-row"><input id="number-input" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="例如 2026"><button class="number-speak" type="button" aria-label="播放德文發音">🔊 發音</button></div>
         <p class="number-converter-error" aria-live="polite" hidden></p>
         <output class="number-converter-result" for="number-input" lang="de" aria-live="polite">輸入數字開始</output>
+      </section>
+    </section>
+
+    <section id="notizen" class="notes-page" aria-label="筆記匯入" hidden>
+      <div class="notes-heading">
+        <div><p class="section-kicker">NOTIZEN · IMPORT</p><h1>筆記匯入</h1><p class="words-subtitle">整理筆記並匯出 JSON；原始學習資料不會被修改。</p></div>
+      </div>
+      <section class="notes-panel" aria-labelledby="notes-file-title">
+        <div class="notes-panel-title"><div><p class="section-kicker">1 · VORSCHAU</p><h2 id="notes-file-title">選擇筆記檔案</h2></div></div>
+        <label class="notes-file-label" for="notes-file">選擇 JPG、JPEG、PNG、WEBP 或 PDF</label>
+        <input id="notes-file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf">
+        <p class="notes-file-name" aria-live="polite">尚未選擇檔案</p>
+        <div class="notes-preview" aria-label="檔案預覽" hidden></div>
+        <div class="ocr-controls">
+          <div class="ocr-adjustments">
+            <label>對比度 <output id="ocr-contrast-value">1.4</output><input id="ocr-contrast" type="range" min="0.6" max="2.4" value="1.4" step="0.1"></label>
+            <label>二值化門檻 <output id="ocr-threshold-value">180</output><input id="ocr-threshold" type="range" min="0" max="255" value="180" step="1"></label>
+            <label>放大倍率 <output id="ocr-scale-value">2×</output><input id="ocr-scale" type="range" min="1" max="3" value="2" step="0.25"></label>
+            <label>旋轉校正 <output id="ocr-rotation-value">0°</output><input id="ocr-rotation" type="range" min="-12" max="12" value="0" step="0.5"></label>
+          </div>
+          <p class="notes-help">前處理只建立圖片副本：灰階降低紙張色彩干擾；對比與二值化可凸顯字跡，但門檻過高可能抹掉淡筆畫；放大有助辨識小字；旋轉可校正傾斜。可調參數後再次比較。</p>
+          <div id="ocr-processed-preview" class="ocr-processed-preview" hidden><p>前處理預覽</p><canvas id="ocr-canvas-preview"></canvas></div>
+          <button id="ocr-start" class="notes-primary" type="button" disabled>比較 OCR 結果</button>
+          <progress id="ocr-progress" max="100" value="0" hidden></progress>
+          <p id="ocr-status" class="ocr-status" aria-live="polite">請選擇圖片開始辨識；PDF 暫不支援 OCR。</p>
+          <div id="ocr-results" class="ocr-results" hidden></div>
+          <label for="ocr-text">選定結果（可編輯）</label>
+          <textarea id="ocr-text" class="ocr-text" rows="8" placeholder="選擇辨識結果後，可在此修正文字⋯⋯" disabled></textarea>
+          <button id="ocr-add" class="notes-secondary" type="button" disabled>加入所選辨識結果</button>
+        </div>
+      </section>
+      <section class="notes-panel" aria-labelledby="notes-editor-title">
+        <div class="notes-panel-title"><div><p class="section-kicker">2 · EINTRAGEN</p><h2 id="notes-editor-title">手動新增筆記</h2></div></div>
+        <form id="notes-form" class="notes-form">
+          <label for="note-category">類別</label>
+          <select id="note-category" name="category"></select>
+          <div id="note-fields" class="note-fields"></div>
+          <button class="notes-primary" type="submit">新增到待匯入清單</button>
+        </form>
+      </section>
+      <section class="notes-panel" aria-labelledby="notes-list-title">
+        <div class="notes-panel-title"><div><p class="section-kicker">3 · PRÜFEN</p><h2 id="notes-list-title">匯入預覽</h2></div><span id="notes-count" class="notes-count">0 筆</span></div>
+        <p class="notes-status" aria-live="polite"></p>
+        <div id="notes-list" class="notes-list"></div>
+        <div class="notes-actions"><button id="notes-export" class="notes-secondary" type="button">匯出 JSON</button><button id="notes-confirm" class="notes-primary" type="button">確認匯入並儲存</button></div>
+        <p class="notes-help">確認後資料會保存在此瀏覽器的 localStorage，並可隨時匯出。名詞與動詞依目前資料格式輸出。</p>
       </section>
     </section>
 

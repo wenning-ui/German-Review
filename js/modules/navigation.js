@@ -1,6 +1,6 @@
 // 導覽與四個獨立學習區域切換。
 export function getActiveStudyPage(hash) {
-  return ['#nomen', '#verben', '#laender', '#zahlen'].includes(hash) ? hash : '#nomen';
+  return ['#nomen', '#verben', '#laender', '#zahlen', '#notizen'].includes(hash) ? hash : '#nomen';
 }
 
 export function initNavigation() {
@@ -20,6 +20,7 @@ function updateStudyPage() {
   document.querySelector('#verben').hidden = pageHash !== '#verben';
   document.querySelector('#laender').hidden = pageHash !== '#laender';
   document.querySelector('#zahlen').hidden = pageHash !== '#zahlen';
+  document.querySelector('#notizen').hidden = pageHash !== '#notizen';
   document.querySelectorAll('.main-nav .nav-link').forEach(link => {
     const active = link.hash === pageHash;
     link.classList.toggle('is-current', active);
